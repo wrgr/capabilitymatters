@@ -1,0 +1,143 @@
+# Capability Matters
+
+> Learning engineering, human capability and system performance.
+
+Cite the source page linked in each document. Keep competing explanations and evidence limits with case claims. Simulations and design proposals do not establish learning outcomes.
+
+[How agents use Capability Matters](https://capabilitymatters.org/agents/)
+
+[Johns Hopkins M.Ed. in Learning Design and Technology](https://education.jhu.edu/masters-programs/master-of-education-in-learning-design-and-technology/)
+
+[JSON catalog](https://capabilitymatters.org/agents/catalog.json)
+
+[Knowledge graph (JSON-LD)](https://capabilitymatters.org/agents/graph.jsonld)
+
+[Install the offline MCP server](https://github.com/wrgr/capabilitymatters/tree/main/mcp)
+
+## Overview
+
+- [How agents use Capability Matters](https://capabilitymatters.org/agents/agents/index.md)
+- [Approach](https://capabilitymatters.org/agents/approach/index.md)
+- [Case Studies](https://capabilitymatters.org/agents/case-studies/index.md)
+- [Experiments](https://capabilitymatters.org/agents/experiments/index.md)
+- [Capability Matters](https://capabilitymatters.org/agents/index.md)
+- [Learning map](https://capabilitymatters.org/agents/learning-map/index.md)
+- [My reflection notebook](https://capabilitymatters.org/agents/learning-notebook/index.md)
+- [Problems → Prototypes](https://capabilitymatters.org/agents/problems-to-prototypes/index.md)
+- [Start Here](https://capabilitymatters.org/agents/start-here/index.md)
+
+## Readings
+
+- [Exploring the learning engineering flower with agentic simulation](https://capabilitymatters.org/agents/agentic-le/flower-study/index.md)
+- [Beyond the Andon Cord — Research Brief](https://capabilitymatters.org/agents/andon/research-brief.md)
+- [Field Notes](https://capabilitymatters.org/agents/field-notes/index.md)
+- [Capability Matters: Learning Engineering in the context of Next-Generation Systems](https://capabilitymatters.org/agents/show-your-work/index.md)
+
+## Case studies
+
+- [Boeing 737 MAX / MCAS](https://capabilitymatters.org/agents/case-studies/boeing-737-max-mcas/index.md)
+- [Cognitive Tutor / Carnegie Learning](https://capabilitymatters.org/agents/case-studies/cognitive-tutor-carnegie-learning/index.md)
+- [Crew Resource Management & CAST](https://capabilitymatters.org/agents/case-studies/crew-resource-management-and-cast/index.md)
+- [DARPA Digital Tutor](https://capabilitymatters.org/agents/case-studies/darpa-digital-tutor-compressing-years/index.md)
+- [Deepwater Horizon](https://capabilitymatters.org/agents/case-studies/deepwater-horizon/index.md)
+- [Estonia X-Road](https://capabilitymatters.org/agents/case-studies/estonia-x-road-continuous-migration-as/index.md)
+- [I-PASS Handoff Bundle](https://capabilitymatters.org/agents/case-studies/i-pass-handoff-bundle/index.md)
+- [inBloom](https://capabilitymatters.org/agents/case-studies/inbloom/index.md)
+- [INL Turbine-Control Upgrade](https://capabilitymatters.org/agents/case-studies/inl-turbine-control-upgrade/index.md)
+- [Keystone ICU / Pronovost Checklist](https://capabilitymatters.org/agents/case-studies/keystone-icu-pronovost-checklist/index.md)
+- [Knight Capital Trading Loss](https://capabilitymatters.org/agents/case-studies/knight-capital-trading-loss/index.md)
+- [Latin American Learning Analytics Project](https://capabilitymatters.org/agents/case-studies/latin-american-learning-analytics/index.md)
+- [Navy SUBSAFE](https://capabilitymatters.org/agents/case-studies/navy-subsafe-requirements-as-a-non/index.md)
+- [Navy Surface Warfare Readiness Reform](https://capabilitymatters.org/agents/case-studies/navy-surface-warfare-readiness-reform/index.md)
+- [Rwanda RapidSMS and Community Health Workers](https://capabilitymatters.org/agents/case-studies/rwanda-rapidsms/index.md)
+- [Therac-25](https://capabilitymatters.org/agents/case-studies/therac-25/index.md)
+- [Toyota Production System / Andon Cord](https://capabilitymatters.org/agents/case-studies/toyota-production-system-andon-cord/index.md)
+- [UK Post Office Horizon Scandal](https://capabilitymatters.org/agents/case-studies/uk-post-office-horizon-scandal/index.md)
+- [USS Vincennes & Iran Air Flight 655](https://capabilitymatters.org/agents/case-studies/uss-vincennes-and-iran-air-flight-655/index.md)
+
+## Experiments
+
+- [Dynamic flower experiments](https://capabilitymatters.org/agents/agentic-le/dynamic/index.md)
+- [Blind evidence review](https://capabilitymatters.org/agents/agentic-le/experiments/blind-review.md)
+- [Experiment studio](https://capabilitymatters.org/agents/agentic-le/experiments/index.md)
+- [Learning engineering flower](https://capabilitymatters.org/agents/agentic-le/roles/index.md)
+- [Andon Operations Lab](https://capabilitymatters.org/agents/andon/index.md)
+- [Capability Pipeline worked cases](https://capabilitymatters.org/agents/capability-pipeline/cases.md)
+- [Worked cases and simulation — The Capability Pipeline](https://capabilitymatters.org/agents/capability-pipeline/index.md)
+- [Capability Pipeline simulation](https://capabilitymatters.org/agents/capability-pipeline/simulation.md)
+- [LLM101](https://capabilitymatters.org/agents/llm101/index.md)
+- [MicroGPT for AI leaders](https://capabilitymatters.org/agents/microgpt/index.md)
+- [Rainbow Bug Dash](https://capabilitymatters.org/agents/rainbow-bug/index.md)
+
+## Prototypes
+
+- [An AI Academic Navigator for Two-Year Colleges](https://capabilitymatters.org/agents/prototypes/academic-navigation-practice/index.md)
+- [An AI Debate Coach for Evidence, Reasoning, and Voice](https://capabilitymatters.org/agents/prototypes/ai-debate-coach/index.md)
+- [A Clinical Reasoning + AI Calibration Coach](https://capabilitymatters.org/agents/prototypes/clinical-reasoning-calibration/index.md)
+- [A Curiosity-Preserving AI Mentor](https://capabilitymatters.org/agents/prototypes/curiosity-pathway-mentor/index.md)
+- [A District AI Use Framework That Protects Learning](https://capabilitymatters.org/agents/prototypes/district-ai-use-sandbox/index.md)
+- [An EdTech Alignment Auditor: Is the App Actually Teaching?](https://capabilitymatters.org/agents/prototypes/edtech-alignment-auditor/index.md)
+- [Evidence-to-Impact Mapper](https://capabilitymatters.org/agents/prototypes/evidence-to-impact-mapper/index.md)
+- [Beyond Translation: A Multilingual Family Communication Studio](https://capabilitymatters.org/agents/prototypes/family-communication-studio/index.md)
+- [A Family–School AI Connector for Literacy Support](https://capabilitymatters.org/agents/prototypes/family-literacy-connector/index.md)
+- [Linking Frontline Training to Operational Performance](https://capabilitymatters.org/agents/prototypes/frontline-performance-diagnostic/index.md)
+- [Human-AI Delegation Simulator](https://capabilitymatters.org/agents/prototypes/human-ai-delegation-simulator/index.md)
+- [A Context-Rich AI Language Practice Companion](https://capabilitymatters.org/agents/prototypes/language-practice-companion/index.md)
+- [Mastery Pathways for Mixed-Readiness Classrooms](https://capabilitymatters.org/agents/prototypes/mastery-pathway-planner/index.md)
+- [Low-Bandwidth AI Support for Small and Rural Schools](https://capabilitymatters.org/agents/prototypes/offline-practice-packet/index.md)
+- [Judgment-First Architecture for Online Programs](https://capabilitymatters.org/agents/prototypes/program-judgment-map/index.md)
+- [A Practice Lab for Teacher AI Adoption](https://capabilitymatters.org/agents/prototypes/teacher-ai-practice-lab/index.md)
+- [A Training Harmonization Decision Assistant](https://capabilitymatters.org/agents/prototypes/training-harmonization-assistant/index.md)
+- [XR + AI for Safe Practice of Complex Workflows](https://capabilitymatters.org/agents/prototypes/workflow-practice-lab/index.md)
+- [A Capability Map for Workforce Learning Systems](https://capabilitymatters.org/agents/prototypes/workforce-capability-map/index.md)
+
+## Learning guides
+
+- [An AI Academic Navigator for Two-Year Colleges](https://capabilitymatters.org/agents/guides/academic-navigation-practice/index.md)
+- [Agentic AI Lab](https://capabilitymatters.org/agents/guides/agentic-ai-lab/index.md)
+- [An AI Debate Coach for Evidence, Reasoning, and Voice](https://capabilitymatters.org/agents/guides/ai-debate-coach/index.md)
+- [Andon Operations Lab](https://capabilitymatters.org/agents/guides/andon/index.md)
+- [Calibrated Judgment](https://capabilitymatters.org/agents/guides/calibrated-judgment/index.md)
+- [The Capability Pipeline](https://capabilitymatters.org/agents/guides/capability-pipeline/index.md)
+- [A Clinical Reasoning + AI Calibration Coach](https://capabilitymatters.org/agents/guides/clinical-reasoning-calibration/index.md)
+- [A Curiosity-Preserving AI Mentor](https://capabilitymatters.org/agents/guides/curiosity-pathway-mentor/index.md)
+- [A District AI Use Framework That Protects Learning](https://capabilitymatters.org/agents/guides/district-ai-use-sandbox/index.md)
+- [An EdTech Alignment Auditor: Is the App Actually Teaching?](https://capabilitymatters.org/agents/guides/edtech-alignment-auditor/index.md)
+- [Evidence-to-Impact Mapper](https://capabilitymatters.org/agents/guides/evidence-to-impact-mapper/index.md)
+- [A Family Learning Studio for Early Learners](https://capabilitymatters.org/agents/guides/example-aile-0146/index.md)
+- [A Curiosity Rhythm Coach, Not an Attention Monitor](https://capabilitymatters.org/agents/guides/example-aile-1581/index.md)
+- [A Transition Pathway Builder for Learners With Disabilities](https://capabilitymatters.org/agents/guides/example-aile-1744/index.md)
+- [An Inquiry Studio for Exam-Centric Learning](https://capabilitymatters.org/agents/guides/example-aile-1921/index.md)
+- [Closing the Knowing–Doing Gap in Professional Services](https://capabilitymatters.org/agents/guides/example-aile-2608/index.md)
+- [A Comprehension-First Navigator for International Students](https://capabilitymatters.org/agents/guides/example-aile-3601/index.md)
+- [An Accessibility-First Learning Adaptation Assistant](https://capabilitymatters.org/agents/guides/example-aile-4220/index.md)
+- [From Engagement Data to Better STEM Learning](https://capabilitymatters.org/agents/guides/example-aile-4830/index.md)
+- [Turning Tacit Expertise Into Performance Support](https://capabilitymatters.org/agents/guides/example-aile-4862/index.md)
+- [AI Role-Play for Evidence-Based Global Inquiry](https://capabilitymatters.org/agents/guides/example-aile-6010/index.md)
+- [An Inclusive Dialogue Studio for Difficult Conversations](https://capabilitymatters.org/agents/guides/example-aile-6471/index.md)
+- [AI With Friction: Helping Learners Think Before They Ask](https://capabilitymatters.org/agents/guides/example-aile-6733/index.md)
+- [A Multimodal Concept Reframer](https://capabilitymatters.org/agents/guides/example-aile-7745/index.md)
+- [Scenario-Based Learning for Complex Professional Knowledge](https://capabilitymatters.org/agents/guides/example-aile-8523/index.md)
+- [An Access-First Digital Learning Experience Checker](https://capabilitymatters.org/agents/guides/example-aile-9117/index.md)
+- [ExpertTrace](https://capabilitymatters.org/agents/guides/experttrace/index.md)
+- [Beyond Translation: A Multilingual Family Communication Studio](https://capabilitymatters.org/agents/guides/family-communication-studio/index.md)
+- [A Family–School AI Connector for Literacy Support](https://capabilitymatters.org/agents/guides/family-literacy-connector/index.md)
+- [Linking Frontline Training to Operational Performance](https://capabilitymatters.org/agents/guides/frontline-performance-diagnostic/index.md)
+- [Human-AI Delegation Simulator](https://capabilitymatters.org/agents/guides/human-ai-delegation-simulator/index.md)
+- [A Context-Rich AI Language Practice Companion](https://capabilitymatters.org/agents/guides/language-practice-companion/index.md)
+- [Transition Readiness Radar](https://capabilitymatters.org/agents/guides/lens-canonical-01/index.md)
+- [Capability Drift Detector](https://capabilitymatters.org/agents/guides/lens-canonical-02/index.md)
+- [Capability Requirements Builder](https://capabilitymatters.org/agents/guides/lens-canonical-03/index.md)
+- [High-Consequence Practice Orchestrator](https://capabilitymatters.org/agents/guides/lens-canonical-04/index.md)
+- [LLM101](https://capabilitymatters.org/agents/guides/llm101/index.md)
+- [Mastery Pathways for Mixed-Readiness Classrooms](https://capabilitymatters.org/agents/guides/mastery-pathway-planner/index.md)
+- [MicroGPT for AI leaders](https://capabilitymatters.org/agents/guides/microgpt/index.md)
+- [NeuroTrailblazers](https://capabilitymatters.org/agents/guides/neurotrailblazers/index.md)
+- [Low-Bandwidth AI Support for Small and Rural Schools](https://capabilitymatters.org/agents/guides/offline-practice-packet/index.md)
+- [POP](https://capabilitymatters.org/agents/guides/pop/index.md)
+- [Judgment-First Architecture for Online Programs](https://capabilitymatters.org/agents/guides/program-judgment-map/index.md)
+- [Rainbow Bug Dash](https://capabilitymatters.org/agents/guides/rainbow-bug/index.md)
+- [A Practice Lab for Teacher AI Adoption](https://capabilitymatters.org/agents/guides/teacher-ai-practice-lab/index.md)
+- [A Training Harmonization Decision Assistant](https://capabilitymatters.org/agents/guides/training-harmonization-assistant/index.md)
+- [XR + AI for Safe Practice of Complex Workflows](https://capabilitymatters.org/agents/guides/workflow-practice-lab/index.md)
+- [A Capability Map for Workforce Learning Systems](https://capabilitymatters.org/agents/guides/workforce-capability-map/index.md)

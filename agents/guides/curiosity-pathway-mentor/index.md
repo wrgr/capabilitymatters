@@ -1,0 +1,91 @@
+# A Curiosity-Preserving AI Mentor
+
+[Source on Capability Matters](https://capabilitymatters.org/guides/curiosity-pathway-mentor/)
+
+Learning guide · prototype · Suggested 15–25 minutes
+
+## What is this resource?
+
+A guided activity for A Curiosity-Preserving AI Mentor. Explain how a design could help people pursue increasingly complex learning with agency, reflection, and sustained curiosity, and what evidence would justify another iteration. Begin with the use case below. Keep the proposed design separate from what the current exercise actually implements.
+
+## How should I use it?
+
+1. Read Before you begin, then use Open the project to try the listed steps alongside this guide.
+2. Record an observation, explanation, transfer question and next test in the reflection panel. Saving is optional; Print one-page guide produces a paper copy.
+
+## How does this connect to LENS and learning engineering?
+
+This activity connects a capability question to observable work and a possible next decision. How do we measure curiosity without reducing it to clicks or facial signals? Working teaching exercise; the broader design and its learning effects remain hypotheses. Use the reflection to distinguish what you observed from what still needs evidence.
+
+- [Open the resource](https://capabilitymatters.org/prototypes/curiosity-pathway-mentor/)
+- [Choose another learning guide](https://capabilitymatters.org/learning-map/)
+- [LENS: capabilities and conditions](https://capabilitymatters.org/show-your-work/)
+- [Learning Engineering Commons](https://lecommons.org/)
+
+Explain how a design could help people pursue increasingly complex learning with agency, reflection, and sustained curiosity, and what evidence would justify another iteration.
+
+Personalized AI mentors may optimize completion, hints, and immediate success while unintentionally reducing exploration, learner agency, or tolerance for difficulty. A system that predicts the learner too aggressively can become a path optimizer instead of a partner in discovery.
+
+## Before you begin
+
+Begin with the use case below. Keep the proposed design separate from what the current exercise actually implements.
+
+A use case to work with
+
+A teenager learning game design alternates between coding challenges and visual design choices. The AI notices repeated debugging difficulty but offers two next-step paths rather than automatically simplifying the task.
+
+## Try this
+
+1. Read the representative use case. Identify who must do what and under which conditions.
+2. Try the available exercise with a fictional example. Record your first decision and one revision.
+3. Choose one assumption to test. Use the evidence prompts in the brief to define an outcome that could change your mind.
+[Open the project ](https://capabilitymatters.org/prototypes/curiosity-pathway-mentor/)
+
+Keep this guide open while you explore.
+
+## What to notice
+
+How do we measure curiosity without reducing it to clicks or facial signals?
+
+## Leave with
+
+A capability target, a design assumption, a comparison, and a result that would change the design.
+
+## Keep the evidence in view
+
+Working teaching exercise; the broader design and its learning effects remain hypotheses.
+
+Evidence prompts from the brief
+
+Predefine evidence: independent project complexity, persistence, self-explanation, choice patterns, transfer, and mentor override. A key disconfirming signal is: the mentor keeps learners active but narrows exploration or makes challenge avoidance easier.
+
+Pause & make sense
+
+## What are you taking away?
+
+Does learner choice improve persistence and transfer over time?
+
+What did you observe? How do you explain it? Where might it transfer? What would you try next? 
+
+ Save these notes in this browser 
+
+Optional. Notes are not sent to a server or scored. Browser storage is specific to this device and can be cleared; download a copy to keep it. Avoid sensitive information on shared devices.
+
+[Open my notebook](https://capabilitymatters.org/learning-notebook/)
+
+Notes stay on this page unless you choose to save or download them.
+
+Help me make sense of this
+
+1. **Separate what happened from why.** Your observation is the result; your explanation is a claim that may need testing.
+2. **Check another explanation.** What else could account for the result? What comparison would distinguish them?
+3. **Try without the support.** Could you explain or perform the task in a new situation? Identify what evidence you would need.
+4. **Choose one next move.** Return to the concept, compare another example, or test one changed assumption.
+
+## Choose your next move
+
+Explore a related question or choose another route on the map.
+
+[A Curiosity Rhythm Coach, Not an Attention Monitor →](https://capabilitymatters.org/guides/example-aile-1581/) [AI With Friction: Helping Learners Think Before They Ask →](https://capabilitymatters.org/guides/example-aile-6733/)
+
+[Choose another question on the map](https://capabilitymatters.org/learning-map/)

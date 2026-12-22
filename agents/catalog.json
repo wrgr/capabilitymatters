@@ -1,0 +1,882 @@
+[
+  {
+    "id": "/agentic-le/dynamic/",
+    "title": "Dynamic flower experiments",
+    "category": "Experiments",
+    "summary": "A configurable two-phase tool: dynamic Design / Develop conversations, then Deploy / Test on a frozen learning resource under easy, medium and hard conditions. The public editor changes and exports configurations and reads retained records; model execution uses the local runner.",
+    "url": "https://capabilitymatters.org/agentic-le/dynamic/",
+    "markdown": "https://capabilitymatters.org/agents/agentic-le/dynamic/index.md"
+  },
+  {
+    "id": "/agentic-le/experiments/blind-review.html",
+    "title": "Blind evidence review",
+    "category": "Experiments",
+    "summary": "An isolated evidence review workspace for scoring opaque learning engineering candidates before revealing team assignments. It preserves task-level human flourishing support, system performance, and learning evidence as three separate axes.",
+    "url": "https://capabilitymatters.org/agentic-le/experiments/blind-review.html",
+    "markdown": "https://capabilitymatters.org/agents/agentic-le/experiments/blind-review.md"
+  },
+  {
+    "id": "/agentic-le/experiments/",
+    "title": "Experiment studio",
+    "category": "Experiments",
+    "summary": "The earlier fixed-workflow experiment studio, preserved for its configurations and original records. New work on dynamic conversations and two-phase deployment tests uses the separate revised tool.",
+    "url": "https://capabilitymatters.org/agentic-le/experiments/",
+    "markdown": "https://capabilitymatters.org/agents/agentic-le/experiments/index.md"
+  },
+  {
+    "id": "/agentic-le/flower-study/",
+    "title": "Exploring the learning engineering flower with agentic simulation",
+    "category": "Readings",
+    "summary": "The preserved earlier fixed-workflow pilot: separate rubric indices, browser coverage, missing evidence and retained Build prototypes. These results do not evaluate the revised dynamic-conversation protocol. No human outcomes were measured.",
+    "url": "https://capabilitymatters.org/agentic-le/flower-study/",
+    "markdown": "https://capabilitymatters.org/agents/agentic-le/flower-study/index.md"
+  },
+  {
+    "id": "/agentic-le/roles/",
+    "title": "Learning engineering flower",
+    "category": "Experiments",
+    "summary": "A guide to the learning engineering flower and its eight starting expertise domains, shared learner and stakeholder responsibilities, and controlled team comparisons. Earlier role contracts remain available for interpreting historical runs.",
+    "url": "https://capabilitymatters.org/agentic-le/roles/",
+    "markdown": "https://capabilitymatters.org/agents/agentic-le/roles/index.md"
+  },
+  {
+    "id": "/agents/",
+    "title": "How agents use Capability Matters",
+    "category": "Overview",
+    "summary": "A two-page guide to using an AI agent to investigate a work problem and propose a test. The Andon example connects a case, its sources and a practice activity.",
+    "url": "https://capabilitymatters.org/agents/",
+    "markdown": "https://capabilitymatters.org/agents/agents/index.md"
+  },
+  {
+    "id": "/andon/",
+    "title": "Andon Operations Lab",
+    "category": "Experiments",
+    "summary": "A fictional logistics simulation for examining management decisions, support capacity and quality. Guided practice includes a narrated automated demo with pause and takeover; the control room supports a full distribution shift.",
+    "url": "https://capabilitymatters.org/andon/",
+    "markdown": "https://capabilitymatters.org/agents/andon/index.md"
+  },
+  {
+    "id": "/andon/research-brief.html",
+    "title": "Beyond the Andon Cord — Research Brief",
+    "category": "Readings",
+    "summary": "A historical research brief distinguishing Andon source evidence, interpretation and proposed simulation design.",
+    "url": "https://capabilitymatters.org/andon/research-brief.html",
+    "markdown": "https://capabilitymatters.org/agents/andon/research-brief.md"
+  },
+  {
+    "id": "/approach/",
+    "title": "Approach",
+    "category": "Overview",
+    "summary": "A working approach to developing capability: a definition, a seven-step cycle and questions that make each step useful. Refinement continues throughout rather than waiting for a final stage.",
+    "url": "https://capabilitymatters.org/approach/",
+    "markdown": "https://capabilitymatters.org/agents/approach/index.md"
+  },
+  {
+    "id": "/capability-pipeline/cases.html",
+    "title": "Capability Pipeline worked cases",
+    "category": "Experiments",
+    "summary": "Five worked narratives apply a seven-step capability cycle with continuous refinement across healthcare, government services, aviation, education and autonomous vehicles. Teaching interpretations accompany the source narratives; historical claims have not been independently rechecked here.",
+    "url": "https://capabilitymatters.org/capability-pipeline/cases.html",
+    "markdown": "https://capabilitymatters.org/agents/capability-pipeline/cases.md"
+  },
+  {
+    "id": "/capability-pipeline/",
+    "title": "Worked cases and simulation — The Capability Pipeline",
+    "category": "Experiments",
+    "summary": "A paired resource: five worked cases present seven numbered steps—Understand, Map, Design, Build, Instrument, Experiment and Evaluate—with 8. Refine at the center throughout. A companion fictional branching simulation lets you compare strategies and consequences.",
+    "url": "https://capabilitymatters.org/capability-pipeline/",
+    "markdown": "https://capabilitymatters.org/agents/capability-pipeline/index.md"
+  },
+  {
+    "id": "/capability-pipeline/simulation.html",
+    "title": "Capability Pipeline simulation",
+    "category": "Experiments",
+    "summary": "A branching fictional scenario lets you edit a strategy, inspect consequences and compare decisions. Probabilities, effect sizes and outcome ranges are authored teaching assumptions, not estimates of real-world impact. Use 8. Refine throughout. The simulation records a final refinement decision so you can compare strategies.",
+    "url": "https://capabilitymatters.org/capability-pipeline/simulation.html",
+    "markdown": "https://capabilitymatters.org/agents/capability-pipeline/simulation.md"
+  },
+  {
+    "id": "/case-studies/boeing-737-max-mcas/",
+    "title": "Boeing 737 MAX / MCAS",
+    "category": "Case studies",
+    "summary": "A documented case about Boeing 737 MAX / MCAS. 346 killed in the Lion Air 610 and Ethiopian Airlines 302 crashes. The FAA grounded the fleet for twenty months and required changes to flight controls and pilot preparation.",
+    "url": "https://capabilitymatters.org/case-studies/boeing-737-max-mcas/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/boeing-737-max-mcas/index.md"
+  },
+  {
+    "id": "/case-studies/cognitive-tutor-carnegie-learning/",
+    "title": "Cognitive Tutor / Carnegie Learning",
+    "category": "Case studies",
+    "summary": "A documented case about Cognitive Tutor / Carnegie Learning. A school-level randomized trial found a high-school Algebra I gain of about 0.21 standard deviations in the second year, with no significant first-year effect. The second-year middle-school estimate was not statistically significant.",
+    "url": "https://capabilitymatters.org/case-studies/cognitive-tutor-carnegie-learning/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/cognitive-tutor-carnegie-learning/index.md"
+  },
+  {
+    "id": "/case-studies/crew-resource-management-and-cast/",
+    "title": "Crew Resource Management & CAST",
+    "category": "Case studies",
+    "summary": "A documented case about Crew Resource Management & CAST. CRM formalized team coordination and recurrent practice. The FAA reports an 83% fall in U.S. commercial aviation fatality risk over 1998–2008 across a portfolio of safety changes.",
+    "url": "https://capabilitymatters.org/case-studies/crew-resource-management-and-cast/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/crew-resource-management-and-cast/index.md"
+  },
+  {
+    "id": "/case-studies/darpa-digital-tutor-compressing-years/",
+    "title": "DARPA Digital Tutor",
+    "category": "Case studies",
+    "summary": "A documented case about DARPA Digital Tutor. A sponsor-commissioned IDA assessment found a 4.30 knowledge-test effect relative to a selected experienced fleet group. Practical effects varied by task.",
+    "url": "https://capabilitymatters.org/case-studies/darpa-digital-tutor-compressing-years/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/darpa-digital-tutor-compressing-years/index.md"
+  },
+  {
+    "id": "/case-studies/deepwater-horizon/",
+    "title": "Deepwater Horizon",
+    "category": "Case studies",
+    "summary": "A documented case about Deepwater Horizon. Eleven workers killed. The federal court found 3.19 million barrels discharged for civil-penalty purposes, below the federal government’s 4.19 million estimate and above BP’s 2.45 million estimate in litigation.",
+    "url": "https://capabilitymatters.org/case-studies/deepwater-horizon/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/deepwater-horizon/index.md"
+  },
+  {
+    "id": "/case-studies/estonia-x-road-continuous-migration-as/",
+    "title": "Estonia X-Road",
+    "category": "Case studies",
+    "summary": "A documented case about Estonia X-Road. X-Road enabled decentralized data exchange in Estonia. The wider digital-service ecosystem also depends on digital identity, service owners and public institutions.",
+    "url": "https://capabilitymatters.org/case-studies/estonia-x-road-continuous-migration-as/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/estonia-x-road-continuous-migration-as/index.md"
+  },
+  {
+    "id": "/case-studies/i-pass-handoff-bundle/",
+    "title": "I-PASS Handoff Bundle",
+    "category": "Case studies",
+    "summary": "A documented case about I-PASS Handoff Bundle. After implementation at nine pediatric residency programs, medical errors declined by 23% and preventable adverse events by 30% relative to baseline.",
+    "url": "https://capabilitymatters.org/case-studies/i-pass-handoff-bundle/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/i-pass-handoff-bundle/index.md"
+  },
+  {
+    "id": "/case-studies/inbloom/",
+    "title": "inBloom",
+    "category": "Case studies",
+    "summary": "A documented case about inBloom. The roughly $100 million shared student-data initiative wound down in April 2014 after partner withdrawals and New York’s new restrictions on state sharing of student data.",
+    "url": "https://capabilitymatters.org/case-studies/inbloom/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/inbloom/index.md"
+  },
+  {
+    "id": "/case-studies/",
+    "title": "Case Studies",
+    "category": "Overview",
+    "summary": "A source-linked collection of documented cases, grouped by domain to compare failures, interventions and capability designs. Each case preserves its evidence qualifications and scope limits.",
+    "url": "https://capabilitymatters.org/case-studies/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/index.md"
+  },
+  {
+    "id": "/case-studies/inl-turbine-control-upgrade/",
+    "title": "INL Turbine-Control Upgrade",
+    "category": "Case studies",
+    "summary": "A documented case about INL Turbine-Control Upgrade. Licensed operators evaluated turbine-control interfaces in a simulator. Their observations informed design changes before formal validation.",
+    "url": "https://capabilitymatters.org/case-studies/inl-turbine-control-upgrade/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/inl-turbine-control-upgrade/index.md"
+  },
+  {
+    "id": "/case-studies/keystone-icu-pronovost-checklist/",
+    "title": "Keystone ICU / Pronovost Checklist",
+    "category": "Case studies",
+    "summary": "A documented case about Keystone ICU / Pronovost Checklist. Across 103 Michigan ICUs, the median reported infection rate fell from 2.7 to 0 per 1,000 catheter-days at three months. Low rates persisted in follow-up.",
+    "url": "https://capabilitymatters.org/case-studies/keystone-icu-pronovost-checklist/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/keystone-icu-pronovost-checklist/index.md"
+  },
+  {
+    "id": "/case-studies/knight-capital-trading-loss/",
+    "title": "Knight Capital Trading Loss",
+    "category": "Case studies",
+    "summary": "A documented case about Knight Capital Trading Loss. About 45 minutes of erroneous orders led to roughly $460 million in ultimate losses. Knight’s initial disclosure estimated $440 million; its third-quarter update reported $461.1 million in related pretax losses.",
+    "url": "https://capabilitymatters.org/case-studies/knight-capital-trading-loss/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/knight-capital-trading-loss/index.md"
+  },
+  {
+    "id": "/case-studies/latin-american-learning-analytics/",
+    "title": "Latin American Learning Analytics Project",
+    "category": "Case studies",
+    "summary": "A documented case about Latin American Learning Analytics Project. The LALA consortium used evidence from four universities in Chile and Ecuador to inform an adoption framework. Project records document pilots in 2019–2020.",
+    "url": "https://capabilitymatters.org/case-studies/latin-american-learning-analytics/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/latin-american-learning-analytics/index.md"
+  },
+  {
+    "id": "/case-studies/navy-subsafe-requirements-as-a-non/",
+    "title": "Navy SUBSAFE",
+    "category": "Case studies",
+    "summary": "A documented case about Navy SUBSAFE. The Navy coupled recurring training with evidence-based certification. It reported one submarine loss after 1963, USS Scorpion, which was outside SUBSAFE certification.",
+    "url": "https://capabilitymatters.org/case-studies/navy-subsafe-requirements-as-a-non/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/navy-subsafe-requirements-as-a-non/index.md"
+  },
+  {
+    "id": "/case-studies/navy-surface-warfare-readiness-reform/",
+    "title": "Navy Surface Warfare Readiness Reform",
+    "category": "Case studies",
+    "summary": "A documented case about Navy Surface Warfare Readiness Reform. The Navy reported that ten career assessments and checks were in place by 2022. GAO closed all four recommendations as implemented after follow-up through 2024.",
+    "url": "https://capabilitymatters.org/case-studies/navy-surface-warfare-readiness-reform/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/navy-surface-warfare-readiness-reform/index.md"
+  },
+  {
+    "id": "/case-studies/rwanda-rapidsms/",
+    "title": "Rwanda RapidSMS and Community Health Workers",
+    "category": "Case studies",
+    "summary": "A documented case about Rwanda RapidSMS and Community Health Workers. Selected service-use measures improved in districts receiving RapidSMS and additional support. A national survey analysis found no significant change on the measures it examined.",
+    "url": "https://capabilitymatters.org/case-studies/rwanda-rapidsms/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/rwanda-rapidsms/index.md"
+  },
+  {
+    "id": "/case-studies/therac-25/",
+    "title": "Therac-25",
+    "category": "Case studies",
+    "summary": "A documented case about Therac-25. Six known massive radiation overdoses. Three patients died from complications attributed to the overdoses.",
+    "url": "https://capabilitymatters.org/case-studies/therac-25/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/therac-25/index.md"
+  },
+  {
+    "id": "/case-studies/toyota-production-system-andon-cord/",
+    "title": "Toyota Production System / Andon Cord",
+    "category": "Case studies",
+    "summary": "A documented case about Toyota Production System / Andon Cord. A front-line signal summons a team leader during the work cycle. A fixed-position stop gives the leader time to respond.",
+    "url": "https://capabilitymatters.org/case-studies/toyota-production-system-andon-cord/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/toyota-production-system-andon-cord/index.md"
+  },
+  {
+    "id": "/case-studies/uk-post-office-horizon-scandal/",
+    "title": "UK Post Office Horizon Scandal",
+    "category": "Case studies",
+    "summary": "A documented case about UK Post Office Horizon Scandal. More than 900 prosecutions in the CCRC’s account. In Hamilton, the Court of Appeal quashed 39 of 42 convictions. Further quashings followed through legislation.",
+    "url": "https://capabilitymatters.org/case-studies/uk-post-office-horizon-scandal/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/uk-post-office-horizon-scandal/index.md"
+  },
+  {
+    "id": "/case-studies/uss-vincennes-and-iran-air-flight-655/",
+    "title": "USS Vincennes & Iran Air Flight 655",
+    "category": "Case studies",
+    "summary": "A documented case about USS Vincennes & Iran Air Flight 655. USS Vincennes shot down Iran Air Flight 655 on July 3, 1988, killing all 290 people aboard.",
+    "url": "https://capabilitymatters.org/case-studies/uss-vincennes-and-iran-air-flight-655/",
+    "markdown": "https://capabilitymatters.org/agents/case-studies/uss-vincennes-and-iran-air-flight-655/index.md"
+  },
+  {
+    "id": "/experiments/",
+    "title": "Experiments",
+    "category": "Overview",
+    "summary": "A directory of local teaching labs, research prototypes and creative demonstrations, with links to projects hosted elsewhere.",
+    "url": "https://capabilitymatters.org/experiments/",
+    "markdown": "https://capabilitymatters.org/agents/experiments/index.md"
+  },
+  {
+    "id": "/field-notes/",
+    "title": "Field Notes",
+    "category": "Readings",
+    "summary": "Each note highlights a single principle, claim, or argument from the learning-engineering literature — with direct quotes, a pointer to the original, and a question for you to sit with.",
+    "url": "https://capabilitymatters.org/field-notes/",
+    "markdown": "https://capabilitymatters.org/agents/field-notes/index.md"
+  },
+  {
+    "id": "/guides/academic-navigation-practice/",
+    "title": "An AI Academic Navigator for Two-Year Colleges",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people navigate institutional systems and make informed next-step decisions, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/academic-navigation-practice/",
+    "markdown": "https://capabilitymatters.org/agents/guides/academic-navigation-practice/index.md"
+  },
+  {
+    "id": "/guides/agentic-ai-lab/",
+    "title": "Agentic AI Lab",
+    "category": "Learning guides",
+    "summary": "Connect a design conversation to an observed test result and a justified update.",
+    "url": "https://capabilitymatters.org/guides/agentic-ai-lab/",
+    "markdown": "https://capabilitymatters.org/agents/guides/agentic-ai-lab/index.md"
+  },
+  {
+    "id": "/guides/ai-debate-coach/",
+    "title": "An AI Debate Coach for Evidence, Reasoning, and Voice",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people construct, defend, and revise an evidence-based argument in real time, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/ai-debate-coach/",
+    "markdown": "https://capabilitymatters.org/agents/guides/ai-debate-coach/index.md"
+  },
+  {
+    "id": "/guides/andon/",
+    "title": "Andon Operations Lab",
+    "category": "Learning guides",
+    "summary": "Explain a tradeoff between delivery, quality, responsiveness, and waiting.",
+    "url": "https://capabilitymatters.org/guides/andon/",
+    "markdown": "https://capabilitymatters.org/agents/guides/andon/index.md"
+  },
+  {
+    "id": "/guides/calibrated-judgment/",
+    "title": "Calibrated Judgment",
+    "category": "Learning guides",
+    "summary": "Distinguish evidence in a finished argument from evidence in the process behind it.",
+    "url": "https://capabilitymatters.org/guides/calibrated-judgment/",
+    "markdown": "https://capabilitymatters.org/agents/guides/calibrated-judgment/index.md"
+  },
+  {
+    "id": "/guides/capability-pipeline/",
+    "title": "The Capability Pipeline",
+    "category": "Learning guides",
+    "summary": "Connect a capability gap to a testable design decision.",
+    "url": "https://capabilitymatters.org/guides/capability-pipeline/",
+    "markdown": "https://capabilitymatters.org/agents/guides/capability-pipeline/index.md"
+  },
+  {
+    "id": "/guides/clinical-reasoning-calibration/",
+    "title": "A Clinical Reasoning + AI Calibration Coach",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people integrate AI advice into independent, evidence-based professional judgment, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/clinical-reasoning-calibration/",
+    "markdown": "https://capabilitymatters.org/agents/guides/clinical-reasoning-calibration/index.md"
+  },
+  {
+    "id": "/guides/curiosity-pathway-mentor/",
+    "title": "A Curiosity-Preserving AI Mentor",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people pursue increasingly complex learning with agency, reflection, and sustained curiosity, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/curiosity-pathway-mentor/",
+    "markdown": "https://capabilitymatters.org/agents/guides/curiosity-pathway-mentor/index.md"
+  },
+  {
+    "id": "/guides/district-ai-use-sandbox/",
+    "title": "A District AI Use Framework That Protects Learning",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people make and explain responsible decisions about AI use in learning, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/district-ai-use-sandbox/",
+    "markdown": "https://capabilitymatters.org/agents/guides/district-ai-use-sandbox/index.md"
+  },
+  {
+    "id": "/guides/edtech-alignment-auditor/",
+    "title": "An EdTech Alignment Auditor: Is the App Actually Teaching?",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people select and configure technology that elicits the intended learner thinking, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/edtech-alignment-auditor/",
+    "markdown": "https://capabilitymatters.org/agents/guides/edtech-alignment-auditor/index.md"
+  },
+  {
+    "id": "/guides/evidence-to-impact-mapper/",
+    "title": "Evidence-to-Impact Mapper",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people Specify the operational decision the evidence must support and the claim being tested, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/evidence-to-impact-mapper/",
+    "markdown": "https://capabilitymatters.org/agents/guides/evidence-to-impact-mapper/index.md"
+  },
+  {
+    "id": "/guides/example-aile-0146/",
+    "title": "A Family Learning Studio for Early Learners",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people use an emerging academic concept across school and home activities, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/example-aile-0146/",
+    "markdown": "https://capabilitymatters.org/agents/guides/example-aile-0146/index.md"
+  },
+  {
+    "id": "/guides/example-aile-1581/",
+    "title": "A Curiosity Rhythm Coach, Not an Attention Monitor",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people sustain purposeful effort and re-engage with challenging learning, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/example-aile-1581/",
+    "markdown": "https://capabilitymatters.org/agents/guides/example-aile-1581/index.md"
+  },
+  {
+    "id": "/guides/example-aile-1744/",
+    "title": "A Transition Pathway Builder for Learners With Disabilities",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people navigate and complete a personally meaningful transition experience, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/example-aile-1744/",
+    "markdown": "https://capabilitymatters.org/agents/guides/example-aile-1744/index.md"
+  },
+  {
+    "id": "/guides/example-aile-1921/",
+    "title": "An Inquiry Studio for Exam-Centric Learning",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people formulate, investigate, and revise a question using disciplinary evidence, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/example-aile-1921/",
+    "markdown": "https://capabilitymatters.org/agents/guides/example-aile-1921/index.md"
+  },
+  {
+    "id": "/guides/example-aile-2608/",
+    "title": "Closing the Knowing–Doing Gap in Professional Services",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people apply professional knowledge to ambiguous, time-constrained situations, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/example-aile-2608/",
+    "markdown": "https://capabilitymatters.org/agents/guides/example-aile-2608/index.md"
+  },
+  {
+    "id": "/guides/example-aile-3601/",
+    "title": "A Comprehension-First Navigator for International Students",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people interpret complex institutional information and take the correct next action, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/example-aile-3601/",
+    "markdown": "https://capabilitymatters.org/agents/guides/example-aile-3601/index.md"
+  },
+  {
+    "id": "/guides/example-aile-4220/",
+    "title": "An Accessibility-First Learning Adaptation Assistant",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people demonstrate the same target capability through accessible pathways, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/example-aile-4220/",
+    "markdown": "https://capabilitymatters.org/agents/guides/example-aile-4220/index.md"
+  },
+  {
+    "id": "/guides/example-aile-4830/",
+    "title": "From Engagement Data to Better STEM Learning",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people diagnose and explain failures in a novel STEM task, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/example-aile-4830/",
+    "markdown": "https://capabilitymatters.org/agents/guides/example-aile-4830/index.md"
+  },
+  {
+    "id": "/guides/example-aile-4862/",
+    "title": "Turning Tacit Expertise Into Performance Support",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people perform recurring workplace decisions using expert-informed strategies, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/example-aile-4862/",
+    "markdown": "https://capabilitymatters.org/agents/guides/example-aile-4862/index.md"
+  },
+  {
+    "id": "/guides/example-aile-6010/",
+    "title": "AI Role-Play for Evidence-Based Global Inquiry",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people synthesize evidence and adapt an argument to multiple stakeholder perspectives, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/example-aile-6010/",
+    "markdown": "https://capabilitymatters.org/agents/guides/example-aile-6010/index.md"
+  },
+  {
+    "id": "/guides/example-aile-6471/",
+    "title": "An Inclusive Dialogue Studio for Difficult Conversations",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people engage respectfully and critically across differences using evidence and reflective communication, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/example-aile-6471/",
+    "markdown": "https://capabilitymatters.org/agents/guides/example-aile-6471/index.md"
+  },
+  {
+    "id": "/guides/example-aile-6733/",
+    "title": "AI With Friction: Helping Learners Think Before They Ask",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people monitor one's understanding and use AI without outsourcing core reasoning, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/example-aile-6733/",
+    "markdown": "https://capabilitymatters.org/agents/guides/example-aile-6733/index.md"
+  },
+  {
+    "id": "/guides/example-aile-7745/",
+    "title": "A Multimodal Concept Reframer",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people form a coherent mental model and explain a concept in one's own words, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/example-aile-7745/",
+    "markdown": "https://capabilitymatters.org/agents/guides/example-aile-7745/index.md"
+  },
+  {
+    "id": "/guides/example-aile-8523/",
+    "title": "Scenario-Based Learning for Complex Professional Knowledge",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people apply a complex rule or principle to an unfamiliar professional situation, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/example-aile-8523/",
+    "markdown": "https://capabilitymatters.org/agents/guides/example-aile-8523/index.md"
+  },
+  {
+    "id": "/guides/example-aile-9117/",
+    "title": "An Access-First Digital Learning Experience Checker",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people access and demonstrate a learning target despite variation in learner context and technology, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/example-aile-9117/",
+    "markdown": "https://capabilitymatters.org/agents/guides/example-aile-9117/index.md"
+  },
+  {
+    "id": "/guides/experttrace/",
+    "title": "ExpertTrace",
+    "category": "Learning guides",
+    "summary": "Identify how mentoring could support performance on an unfamiliar task.",
+    "url": "https://capabilitymatters.org/guides/experttrace/",
+    "markdown": "https://capabilitymatters.org/agents/guides/experttrace/index.md"
+  },
+  {
+    "id": "/guides/family-communication-studio/",
+    "title": "Beyond Translation: A Multilingual Family Communication Studio",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people understand and act on learning-related communication across languages and cultural contexts, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/family-communication-studio/",
+    "markdown": "https://capabilitymatters.org/agents/guides/family-communication-studio/index.md"
+  },
+  {
+    "id": "/guides/family-literacy-connector/",
+    "title": "A Family–School AI Connector for Literacy Support",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people apply a literacy strategy across school and home contexts, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/family-literacy-connector/",
+    "markdown": "https://capabilitymatters.org/agents/guides/family-literacy-connector/index.md"
+  },
+  {
+    "id": "/guides/frontline-performance-diagnostic/",
+    "title": "Linking Frontline Training to Operational Performance",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people perform a frontline task reliably and diagnose whether failures are learnable or systemic, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/frontline-performance-diagnostic/",
+    "markdown": "https://capabilitymatters.org/agents/guides/frontline-performance-diagnostic/index.md"
+  },
+  {
+    "id": "/guides/human-ai-delegation-simulator/",
+    "title": "Human-AI Delegation Simulator",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people Define the shared task, stakes, authority boundaries, and failure modes of the human-AI team, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/human-ai-delegation-simulator/",
+    "markdown": "https://capabilitymatters.org/agents/guides/human-ai-delegation-simulator/index.md"
+  },
+  {
+    "id": "/guides/language-practice-companion/",
+    "title": "A Context-Rich AI Language Practice Companion",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people use a second language successfully in authentic academic and social situations, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/language-practice-companion/",
+    "markdown": "https://capabilitymatters.org/agents/guides/language-practice-companion/index.md"
+  },
+  {
+    "id": "/guides/lens-canonical-01/",
+    "title": "Transition Readiness Radar",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people Name the changed system requirement and the operational impact if the old capability persists, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/lens-canonical-01/",
+    "markdown": "https://capabilitymatters.org/agents/guides/lens-canonical-01/index.md"
+  },
+  {
+    "id": "/guides/lens-canonical-02/",
+    "title": "Capability Drift Detector",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people Establish the performance outcome that has drifted and the time window over which the system changed, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/lens-canonical-02/",
+    "markdown": "https://capabilitymatters.org/agents/guides/lens-canonical-02/index.md"
+  },
+  {
+    "id": "/guides/lens-canonical-03/",
+    "title": "Capability Requirements Builder",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people Start from the system impact and failure modes, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/lens-canonical-03/",
+    "markdown": "https://capabilitymatters.org/agents/guides/lens-canonical-03/index.md"
+  },
+  {
+    "id": "/guides/lens-canonical-04/",
+    "title": "High-Consequence Practice Orchestrator",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people Define the capability, population, throughput requirement, and quality threshold that must survive scale, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/lens-canonical-04/",
+    "markdown": "https://capabilitymatters.org/agents/guides/lens-canonical-04/index.md"
+  },
+  {
+    "id": "/guides/llm101/",
+    "title": "LLM101",
+    "category": "Learning guides",
+    "summary": "Explain next-token prediction at a depth useful for your work.",
+    "url": "https://capabilitymatters.org/guides/llm101/",
+    "markdown": "https://capabilitymatters.org/agents/guides/llm101/index.md"
+  },
+  {
+    "id": "/guides/mastery-pathway-planner/",
+    "title": "Mastery Pathways for Mixed-Readiness Classrooms",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people reach and demonstrate mastery from different starting points, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/mastery-pathway-planner/",
+    "markdown": "https://capabilitymatters.org/agents/guides/mastery-pathway-planner/index.md"
+  },
+  {
+    "id": "/guides/microgpt/",
+    "title": "MicroGPT for AI leaders",
+    "category": "Learning guides",
+    "summary": "Explain why model behavior and a useful score depend on the training setup.",
+    "url": "https://capabilitymatters.org/guides/microgpt/",
+    "markdown": "https://capabilitymatters.org/agents/guides/microgpt/index.md"
+  },
+  {
+    "id": "/guides/neurotrailblazers/",
+    "title": "NeuroTrailblazers",
+    "category": "Learning guides",
+    "summary": "Connect a technical learning activity to evidence of growing expertise.",
+    "url": "https://capabilitymatters.org/guides/neurotrailblazers/",
+    "markdown": "https://capabilitymatters.org/agents/guides/neurotrailblazers/index.md"
+  },
+  {
+    "id": "/guides/offline-practice-packet/",
+    "title": "Low-Bandwidth AI Support for Small and Rural Schools",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people deliver and adapt high-quality instruction despite limited infrastructure, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/offline-practice-packet/",
+    "markdown": "https://capabilitymatters.org/agents/guides/offline-practice-packet/index.md"
+  },
+  {
+    "id": "/guides/pop/",
+    "title": "POP",
+    "category": "Learning guides",
+    "summary": "Connect a model’s visible behavior to its assumptions and limits.",
+    "url": "https://capabilitymatters.org/guides/pop/",
+    "markdown": "https://capabilitymatters.org/agents/guides/pop/index.md"
+  },
+  {
+    "id": "/guides/program-judgment-map/",
+    "title": "Judgment-First Architecture for Online Programs",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people exercise domain judgment across varied and increasingly complex situations, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/program-judgment-map/",
+    "markdown": "https://capabilitymatters.org/agents/guides/program-judgment-map/index.md"
+  },
+  {
+    "id": "/guides/rainbow-bug/",
+    "title": "Rainbow Bug Dash",
+    "category": "Learning guides",
+    "summary": "Turn a creative intention into an observable revision.",
+    "url": "https://capabilitymatters.org/guides/rainbow-bug/",
+    "markdown": "https://capabilitymatters.org/agents/guides/rainbow-bug/index.md"
+  },
+  {
+    "id": "/guides/teacher-ai-practice-lab/",
+    "title": "A Practice Lab for Teacher AI Adoption",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people make context-sensitive instructional decisions about AI use, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/teacher-ai-practice-lab/",
+    "markdown": "https://capabilitymatters.org/agents/guides/teacher-ai-practice-lab/index.md"
+  },
+  {
+    "id": "/guides/training-harmonization-assistant/",
+    "title": "A Training Harmonization Decision Assistant",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people perform a common professional task correctly across local policy variations, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/training-harmonization-assistant/",
+    "markdown": "https://capabilitymatters.org/agents/guides/training-harmonization-assistant/index.md"
+  },
+  {
+    "id": "/guides/workflow-practice-lab/",
+    "title": "XR + AI for Safe Practice of Complex Workflows",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people execute and troubleshoot a complex workflow safely and independently, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/workflow-practice-lab/",
+    "markdown": "https://capabilitymatters.org/agents/guides/workflow-practice-lab/index.md"
+  },
+  {
+    "id": "/guides/workforce-capability-map/",
+    "title": "A Capability Map for Workforce Learning Systems",
+    "category": "Learning guides",
+    "summary": "Explain how a design could help people perform a defined workplace capability in context, and what evidence would justify another iteration.",
+    "url": "https://capabilitymatters.org/guides/workforce-capability-map/",
+    "markdown": "https://capabilitymatters.org/agents/guides/workforce-capability-map/index.md"
+  },
+  {
+    "id": "/",
+    "title": "Capability Matters",
+    "category": "Overview",
+    "summary": "Why human capability belongs in system design. Explore the motivation for Capability Matters and the Johns Hopkins LENS pathway.",
+    "url": "https://capabilitymatters.org/",
+    "markdown": "https://capabilitymatters.org/agents/index.md"
+  },
+  {
+    "id": "/learning-map/",
+    "title": "Learning map",
+    "category": "Overview",
+    "summary": "A searchable map of cases and learning guides organized by practical questions about systems, AI, evidence, design and making.",
+    "url": "https://capabilitymatters.org/learning-map/",
+    "markdown": "https://capabilitymatters.org/agents/learning-map/index.md"
+  },
+  {
+    "id": "/learning-notebook/",
+    "title": "My reflection notebook",
+    "category": "Overview",
+    "summary": "A browser-local collection of the reflections you have chosen to save while exploring Capability Matters resources.",
+    "url": "https://capabilitymatters.org/learning-notebook/",
+    "markdown": "https://capabilitymatters.org/agents/learning-notebook/index.md"
+  },
+  {
+    "id": "/llm101/",
+    "title": "LLM101",
+    "category": "Experiments",
+    "summary": "A depth-adjustable explanation of next-token prediction, with a worked example of designing for a capability. The current explorer has 15 authored modules across model mechanisms and their implications, presented at five explanation depths.",
+    "url": "https://capabilitymatters.org/llm101/",
+    "markdown": "https://capabilitymatters.org/agents/llm101/index.md"
+  },
+  {
+    "id": "/microgpt/",
+    "title": "MicroGPT for AI leaders",
+    "category": "Experiments",
+    "summary": "Three inspectable browser examples connect tokenization, tiny-model training and synthetic bias to decisions about AI systems. Checkpoints and source explanations make the mechanism visible; the examples do not model production reliability.",
+    "url": "https://capabilitymatters.org/microgpt/",
+    "markdown": "https://capabilitymatters.org/agents/microgpt/index.md"
+  },
+  {
+    "id": "/problems-to-prototypes/",
+    "title": "Problems → Prototypes",
+    "category": "Overview",
+    "summary": "An evidence-linked collection of capability gaps, design briefs and working local exercises. A visible status distinguishes runnable prototypes from briefs that have no implementation.",
+    "url": "https://capabilitymatters.org/problems-to-prototypes/",
+    "markdown": "https://capabilitymatters.org/agents/problems-to-prototypes/index.md"
+  },
+  {
+    "id": "/prototypes/academic-navigation-practice/",
+    "title": "An AI Academic Navigator for Two-Year Colleges",
+    "category": "Prototypes",
+    "summary": "A navigation rehearsal grounded in authored, fictional college policies and source records. It provides no live institutional advice.",
+    "url": "https://capabilitymatters.org/prototypes/academic-navigation-practice/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/academic-navigation-practice/index.md"
+  },
+  {
+    "id": "/prototypes/ai-debate-coach/",
+    "title": "An AI Debate Coach for Evidence, Reasoning, and Voice",
+    "category": "Prototypes",
+    "summary": "A learner-first argument rehearsal with local feedback rules; it does not draft a speech or run a language model.",
+    "url": "https://capabilitymatters.org/prototypes/ai-debate-coach/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/ai-debate-coach/index.md"
+  },
+  {
+    "id": "/prototypes/clinical-reasoning-calibration/",
+    "title": "A Clinical Reasoning + AI Calibration Coach",
+    "category": "Prototypes",
+    "summary": "A source-checking exercise using fictional clinical records and authored decisions. It is not clinical advice or a competence certification.",
+    "url": "https://capabilitymatters.org/prototypes/clinical-reasoning-calibration/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/clinical-reasoning-calibration/index.md"
+  },
+  {
+    "id": "/prototypes/curiosity-pathway-mentor/",
+    "title": "A Curiosity-Preserving AI Mentor",
+    "category": "Prototypes",
+    "summary": "An authored challenge menu and local reflection journal. It does not infer interests, evaluate work or adapt difficulty.",
+    "url": "https://capabilitymatters.org/prototypes/curiosity-pathway-mentor/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/curiosity-pathway-mentor/index.md"
+  },
+  {
+    "id": "/prototypes/district-ai-use-sandbox/",
+    "title": "A District AI Use Framework That Protects Learning",
+    "category": "Prototypes",
+    "summary": "A rule-based rehearsal for routing a proposed classroom AI use through review. It is not a policy checker or an approval system.",
+    "url": "https://capabilitymatters.org/prototypes/district-ai-use-sandbox/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/district-ai-use-sandbox/index.md"
+  },
+  {
+    "id": "/prototypes/edtech-alignment-auditor/",
+    "title": "An EdTech Alignment Auditor: Is the App Actually Teaching?",
+    "category": "Prototypes",
+    "summary": "A local heuristic check of alignment among a learning goal, assessment and proposed AI role. Its interpretation is provisional.",
+    "url": "https://capabilitymatters.org/prototypes/edtech-alignment-auditor/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/edtech-alignment-auditor/index.md"
+  },
+  {
+    "id": "/prototypes/evidence-to-impact-mapper/",
+    "title": "Evidence-to-Impact Mapper",
+    "category": "Prototypes",
+    "summary": "A planner that distinguishes activity, capability, transfer and operational impact. It organizes entries and checks evidence categories without evaluating measure quality or estimating effects.",
+    "url": "https://capabilitymatters.org/prototypes/evidence-to-impact-mapper/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/evidence-to-impact-mapper/index.md"
+  },
+  {
+    "id": "/prototypes/family-communication-studio/",
+    "title": "Beyond Translation: A Multilingual Family Communication Studio",
+    "category": "Prototypes",
+    "summary": "A bilingual draft-comparison worksheet. You supply both drafts or load the authored English/Spanish example; it checks numeric tokens and prepares human review, without translating or verifying meaning.",
+    "url": "https://capabilitymatters.org/prototypes/family-communication-studio/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/family-communication-studio/index.md"
+  },
+  {
+    "id": "/prototypes/family-literacy-connector/",
+    "title": "A Family–School AI Connector for Literacy Support",
+    "category": "Prototypes",
+    "summary": "A builder for optional, strategy-specific family literacy activities using fixed prompts. It supplies no AI assessment or translation and sends no reports.",
+    "url": "https://capabilitymatters.org/prototypes/family-literacy-connector/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/family-literacy-connector/index.md"
+  },
+  {
+    "id": "/prototypes/frontline-performance-diagnostic/",
+    "title": "Linking Frontline Training to Operational Performance",
+    "category": "Prototypes",
+    "summary": "A structured review of possible explanations for a fictional frontline performance gap. It keeps training hypotheses separate from constraints on doing the work.",
+    "url": "https://capabilitymatters.org/prototypes/frontline-performance-diagnostic/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/frontline-performance-diagnostic/index.md"
+  },
+  {
+    "id": "/prototypes/human-ai-delegation-simulator/",
+    "title": "Human-AI Delegation Simulator",
+    "category": "Prototypes",
+    "summary": "Three authored workplace-support cases rehearse whether to accept, verify, override or escalate AI advice. Rationales are recorded for reflection without machine scoring.",
+    "url": "https://capabilitymatters.org/prototypes/human-ai-delegation-simulator/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/human-ai-delegation-simulator/index.md"
+  },
+  {
+    "id": "/prototypes/language-practice-companion/",
+    "title": "A Context-Rich AI Language Practice Companion",
+    "category": "Prototypes",
+    "summary": "An authored English classroom conversation rehearsal with fixed hints and role-play turns. It supplies no translation, speech recognition or proficiency score.",
+    "url": "https://capabilitymatters.org/prototypes/language-practice-companion/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/language-practice-companion/index.md"
+  },
+  {
+    "id": "/prototypes/mastery-pathway-planner/",
+    "title": "Mastery Pathways for Mixed-Readiness Classrooms",
+    "category": "Prototypes",
+    "summary": "A fixed fraction-learning pathway based on teacher-entered observations, transparent rules and reasoned overrides. It does not diagnose a learner or certify mastery.",
+    "url": "https://capabilitymatters.org/prototypes/mastery-pathway-planner/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/mastery-pathway-planner/index.md"
+  },
+  {
+    "id": "/prototypes/offline-practice-packet/",
+    "title": "Low-Bandwidth AI Support for Small and Rural Schools",
+    "category": "Prototypes",
+    "summary": "A deterministic worksheet builder that blanks selected terms in exact approved source sentences and adds explanation and transfer prompts.",
+    "url": "https://capabilitymatters.org/prototypes/offline-practice-packet/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/offline-practice-packet/index.md"
+  },
+  {
+    "id": "/prototypes/program-judgment-map/",
+    "title": "Judgment-First Architecture for Online Programs",
+    "category": "Prototypes",
+    "summary": "A checklist for mapping one judgment capability across three program stages. It does not analyze student work or generate assessments.",
+    "url": "https://capabilitymatters.org/prototypes/program-judgment-map/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/program-judgment-map/index.md"
+  },
+  {
+    "id": "/prototypes/teacher-ai-practice-lab/",
+    "title": "A Practice Lab for Teacher AI Adoption",
+    "category": "Prototypes",
+    "summary": "An authored classroom decision rehearsal with contrasting consequences. No AI model is running.",
+    "url": "https://capabilitymatters.org/prototypes/teacher-ai-practice-lab/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/teacher-ai-practice-lab/index.md"
+  },
+  {
+    "id": "/prototypes/training-harmonization-assistant/",
+    "title": "A Training Harmonization Decision Assistant",
+    "category": "Prototypes",
+    "summary": "A source-linked comparison of common training rules and proposed local variants. Conflicts remain review holds rather than automatic approvals.",
+    "url": "https://capabilitymatters.org/prototypes/training-harmonization-assistant/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/training-harmonization-assistant/index.md"
+  },
+  {
+    "id": "/prototypes/workflow-practice-lab/",
+    "title": "XR + AI for Safe Practice of Complex Workflows",
+    "category": "Prototypes",
+    "summary": "A two-dimensional workflow and fault rehearsal using fictional conditions. It implements no XR environment.",
+    "url": "https://capabilitymatters.org/prototypes/workflow-practice-lab/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/workflow-practice-lab/index.md"
+  },
+  {
+    "id": "/prototypes/workforce-capability-map/",
+    "title": "A Capability Map for Workforce Learning Systems",
+    "category": "Prototypes",
+    "summary": "A role-based map of required capabilities and selected evidence. Coverage describes the evidence supplied, not worker readiness.",
+    "url": "https://capabilitymatters.org/prototypes/workforce-capability-map/",
+    "markdown": "https://capabilitymatters.org/agents/prototypes/workforce-capability-map/index.md"
+  },
+  {
+    "id": "/rainbow-bug/",
+    "title": "Rainbow Bug Dash",
+    "category": "Experiments",
+    "summary": "A five-level rainbow-collecting game co-created by Julian, age 6, with AI as a creative partner. A visual platform game and an untimed text adventure offer different ways to explore the levels.",
+    "url": "https://capabilitymatters.org/rainbow-bug/",
+    "markdown": "https://capabilitymatters.org/agents/rainbow-bug/index.md"
+  },
+  {
+    "id": "/show-your-work/",
+    "title": "Capability Matters: Learning Engineering in the context of Next-Generation Systems",
+    "category": "Readings",
+    "summary": "A community working paper defining capability through coupled learner and system performance, with human flourishing as the intended purpose.",
+    "url": "https://capabilitymatters.org/show-your-work/",
+    "markdown": "https://capabilitymatters.org/agents/show-your-work/index.md"
+  },
+  {
+    "id": "/start-here/",
+    "title": "Start Here",
+    "category": "Overview",
+    "summary": "Cases, experiments, and design briefs for people and teams engineering human capability. Explore independently or connect through Johns Hopkins LENS.",
+    "url": "https://capabilitymatters.org/start-here/",
+    "markdown": "https://capabilitymatters.org/agents/start-here/index.md"
+  }
+]
