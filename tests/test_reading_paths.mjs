@@ -96,7 +96,8 @@ async function journey(width) {
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(origin);
   assert.equal(await page.locator('h1').textContent(),'What can we do now that we couldn’t do before?');
-  assert.match(await page.locator('.intro .question').textContent(),/help people flourish/);
+  const purpose=await page.locator('.intro .question').textContent();
+  for(const idea of ['technology','learning','systems thinking','impact','flourish'])assert.ok(purpose.includes(idea),idea);
   assert.match(await page.locator('#rehearsal').textContent(),/AI as a creative partner[\s\S]*Monday’s work on Friday[\s\S]*faster than training/);
   assert.equal(await page.locator('.intro .action').getAttribute('href'),'#rehearsal');
   assert.equal(await page.locator('#rehearsal a').getAttribute('href'),handoff);
