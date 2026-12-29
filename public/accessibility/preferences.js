@@ -12,8 +12,26 @@
     document.dispatchEvent(new CustomEvent('accessibilitychange'));
   }
   apply();
+  /** Close the compact menu on Escape or outside interaction. */
+  function setupMenus(){
+      const mast = document.querySelector('.mast');
+      if(!mast)return;
+      // The preference controls mount after the document loads.
+      const menus=()=>mast.querySelectorAll('details[open]');
+      mast.addEventListener('toggle',event=>{
+        if(event.target instanceof HTMLDetailsElement && event.target.open)
+          menus().forEach(menu=>{if(menu!==event.target)menu.open=false});
+      },true);
+      document.addEventListener('click',event=>{
+        menus().forEach(menu=>{if(!menu.contains(event.target))menu.open=false});
+      });
+      document.addEventListener('keydown',event=>{
+        if(event.key==='Escape')menus().forEach(menu=>{menu.open=false; menu.querySelector('summary')?.focus()});
+      });
+  }
   /** Mount the same native disclosure in standalone experiments and the Astro shell. */
   function mount() {
+    setupMenus();
     let controls = document.querySelector('[data-accessibility-preferences]');
     if (!controls) {
       controls = document.createElement('div');

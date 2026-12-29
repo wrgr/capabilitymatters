@@ -2,15 +2,16 @@
 /** Support purposeful exploration through the learning-map resource. */
 import ResourceAbout from '../components/ResourceAbout.astro';
 import Base from '../layouts/Base.astro';
+import { chapters, readingFor, textbook, appendix } from '../lib/casebook';
 import guides from '../data/learning-guides.json';
 import { getCollection } from 'astro:content';
 const cases = (await getCollection('case-studies', c => !c.data.draft)).sort((a, b) => a.data.order - b.data.order);
 const paths=[
- {id:'systems',title:'Understand the systems process',text:'Connect a performance problem, a design decision, and evidence.',first:'capability-pipeline'},
- {id:'ai',title:'Understand AI mechanisms',text:'Explain model behavior and question what a score rewards.',first:'llm101'},
- {id:'evidence',title:'Examine learning and expertise',text:'Look for judgment, assessment evidence, and transfer.',first:'calibrated-judgment'},
- {id:'design',title:'Design and test an intervention',text:'Inspect a capability gap and plan a small test.',first:'agentic-ai-lab'},
- {id:'creative',title:'Learn through making',text:'Describe an intention, inspect a result, and revise.',first:'rainbow-bug'},
+ {id:'systems',title:'Understand the systems process'},
+ {id:'ai',title:'Understand AI mechanisms'},
+ {id:'evidence',title:'Examine learning and expertise'},
+ {id:'design',title:'Design and test an intervention'},
+ {id:'creative',title:'Learn through making'},
 ];
 const additionalPaths: Record<string, string[]> = {
   'clinical-reasoning-calibration': ['evidence'],
@@ -21,49 +22,180 @@ const additionalPaths: Record<string, string[]> = {
   'edtech-alignment-auditor': ['ai', 'evidence'],
   'ai-debate-coach': ['ai', 'evidence'],
 };
-const route=[
- {title:'See the stakes',url:'/case-studies/',text:'Choose one paired case. What did people need to do, and what did the system make possible?'},
- {title:'Follow the process',url:'/guides/capability-pipeline/',text:'Connect the capability gap to a design and a test.'},
- {title:'Explore a tradeoff',url:'/guides/andon/',text:'Change a decision and compare several outcomes.'},
- {title:'Plan the evidence',url:'/guides/evidence-to-impact-mapper/',text:'Ask what would justify the next iteration.'},
- {title:'Trace a revision',url:'/guides/agentic-ai-lab/',text:'Inspect how a challenge changed a candidate product.'},
+const byId = new Map(cases.map(c=>[c.data.sourceCase,c]));
+const readings = chapters.flatMap((ch,i)=>ch.cases.map(item=>({
+  ...item, chapter:i+1, question:ch.title, web:byId.get(item.id)
+})));
+for (const c of cases) {
+  if(!readings.some(r=>r.id===c.data.sourceCase))
+    readings.push({id:c.data.sourceCase,title:c.data.title,chapter:0,question:'Reference appendix',role:'Appendix',page:0,web:c});
+}
+const teaching = [
+  ['The casebook','50 cases in 14 chapters. Find a reading by chapter or choose one of the seven key cases.',textbook,'Book · 280 pages'],
+  ['Reference appendix','Find a comparison for a case your group has already read.',appendix,'Appendix · 60 pages'],
+  ['LENS map and worked example','Follow the weekend handoff from a missed call to a test of the proposed change.',textbook+'#page=12','Textbook · p. 12'],
+  ['Decision worksheet','Have each reader record a decision and the evidence that would change it.',textbook+'#page=15','Textbook · p. 15'],
+  ['Seven key cases','Choose an extended reading for each part of the course.',textbook+'#page=16','Textbook · p. 16'],
+  ['Build your own case','Use the closing studio to turn an incident into a decision for another group.',textbook+'#page=263','Textbook · p. 263'],
+  ['Discussion questions','Give students a second question about a case they’ve read.',textbook+'#page=268','Textbook · p. 268'],
+  ['Nine successes worth studying','Choose a gain and ask what it would take to repeat it.',textbook+'#page=278','Textbook · p. 278'],
 ];
+const studyTopics:Record<number,string>={
+  5:'healthcare prediction hospital',14:'healthcare medical simulation',16:'nursing medicine',17:'healthcare',25:'transplant healthcare',26:'healthcare bias pulse oximetry',
+  29:'medication healthcare barcodes',32:'healthcare cancer',45:'education preschool tennessee pre-k',49:'education grading algorithm',62:'education teachers',
+  66:'education growth mindset',68:'neuroscience mentoring workplace training microns',72:'education math',74:'education research',77:'education tutoring',
+  80:'education advising georgia state',95:'education PBIS',104:'aviation',119:'aviation NASA',121:'aviation TCAS',124:'navy maritime',
+  126:'aviation maintenance defense',157:'AI technology copilot',161:'industry safety',167:'disaster emergency response',178:'emergency disaster',
+  183:'automated driving transportation',191:'government australia algorithm',200:'transportation',201:'government india',206:'AI mathematics education tutor',
+  207:'workforce training',208:'healthcare emergency surgery'
+};
+const categories=[['all','All resources'],['case','Cases'],['activity','Activities'],['brief','Design briefs'],['teach','Teaching']];
+const first='/case-studies/i-pass-handoff-bundle/';
 ---
-<Base title="Learning map · Capability Matters" active="start-here" description="Find a starting point, explore with a learning guide, reflect, and choose your next step.">
- <div class="container-wide map">
-  <header class="map-header"><div><p class="eyebrow">Your learning map</p><h1>Find your way.<br />Make sense of what you try.</h1><ResourceAbout resource="learning-map" content={{"what": "A searchable map of cases and learning guides organized by practical questions about systems, AI, evidence, design and making.", "how": ["Choose a question or follow one stop in the suggested route; you do not need to complete every resource.", "Use search, Learning question and Resource type to find a case or guide, then open one and explore it."], "connection": "The map helps connect a capability question to an activity and a proposed test. Compare what a resource lets you observe with what evidence would be needed for learning, transfer or impact; navigation progress alone is not evidence of capability."}} /><p class="lead">Start with a question. Explore one experience. Explain what you noticed, then choose a next step.</p><p><a href="#guide-library">Search cases and guides →</a> · <a href="/case-studies/">Browse case studies →</a></p><p>You can use any resource independently. These routes are suggestions; you do not need to finish everything.</p></div><aside class="map-key"><h2>Four moves to carry with you</h2><ol><li><b>Orient</b> — Why this? What will I learn?</li><li><b>Explore</b> — Try one task with a prediction.</li><li><b>Digest</b> — Explain a result and another possible cause.</li><li><b>Connect</b> — Name a new setting and a next test.</li></ol><a href="/learning-notebook/">Open my reflection notebook →</a></aside></header>
-  <section class="library" id="guide-library" aria-labelledby="library-title"><h2 id="library-title">Find a case or learning guide</h2><p>Explore {cases.length} documented cases. Short guides cover {guides.filter(g=>g.kind==='experiment').length} experiments and {guides.filter(g=>g.kind==='prototype').length} prototype briefs. Each helps you prepare, try, notice, and reflect.</p>
-   <form class="filters" role="search" aria-label="Find cases and learning guides"><label>Search by title, domain or capability<input id="guide-search" type="search" placeholder="Try reasoning, workforce, AI…" /></label><label>Learning question<select id="guide-path"><option value="all">All questions</option>{paths.map(p=><option value={p.id}>{p.title}</option>)}</select></label><label>Resource type<select id="guide-kind"><option value="all">All resources</option><option value="case">Case studies</option><option value="experiment">Experiments</option><option value="prototype">Prototype briefs</option></select></label></form>
-   <p id="guide-count" class="small" role="status">{guides.length + cases.length} resources</p><p id="no-guides" hidden>No resources match. Try a broader term or choose “All questions.”</p>
-   <ul class="guide-list">{guides.map(g=><li data-id={g.id} data-path={[g.path, ...(additionalPaths[g.id] || [])].join(" ")} data-kind={g.kind} data-search={`${g.title} ${g.goal} ${g.context}`.toLowerCase()}><div><span class="small">{g.kind==='experiment'?'Experiment':g.limits.startsWith('Design brief only')?'Design brief · not built':'Prototype · working exercise'}</span><h3><a href={`/guides/${g.id}/`}>{g.title}</a></h3><p>{g.goal}</p></div><span class="reflection-status" data-reflection>Guide →</span></li>)}{cases.map(c=><li data-kind="case" data-path="systems evidence" data-search={`${c.data.title} ${c.data.part} ${c.data.domains.join(' ')} ${c.data.teaser} ${c.data.summary} ${c.data.leInsight}`.toLowerCase()}><div><span class="small">Case study · {c.data.part}</span><h3><a href={`/case-studies/${c.id}/`}>{c.data.title}</a></h3><p>{c.data.teaser}</p></div></li>)}</ul>
-  </section>
-  <section aria-labelledby="first-visit"><p class="eyebrow">A first visit · Take one stop at a time</p><h2 id="first-visit">A route through the main ideas</h2><ol class="route">{route.map((stop,i)=><li><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span><div><h3><a href={stop.url}>{stop.title}</a></h3><p>{stop.text}</p></div></li>)}</ol><p class="small">Allow roughly 15–25 minutes per guided stop. Timing is a planning estimate, not a requirement.</p></section>
-  <section aria-labelledby="healthcare-path"><h2 id="healthcare-path">Follow a healthcare example</h2><p>Compare <a href="/case-studies/i-pass-handoff-bundle/">the I-PASS handoff case</a>, try <a href="/guides/clinical-reasoning-calibration/">clinical reasoning calibration</a>, then use the <a href="/guides/evidence-to-impact-mapper/">Evidence-to-Impact Mapper</a> to plan what to observe.</p></section>
-  <section aria-labelledby="question-heading"><p class="eyebrow">Choose by question</p><h2 id="question-heading">What are you trying to understand?</h2><div class="paths">{paths.map(path=><article><h3>{path.title}</h3><p>{path.text}</p><a href={`/guides/${path.first}/`}>Start this route →</a><button type="button" data-path={path.id}>Show related resources</button></article>)}</div></section>
-  <section class="stuck" aria-labelledby="stuck-title"><h2 id="stuck-title">If you feel lost, pause here.</h2><div class="stuck-grid"><article><h3>Too much information?</h3><p>Choose one guide and one task. Write a prediction before opening the project. You can leave the other material for later.</p></article><article><h3>Unsure what it means?</h3><p>Write “I observed…” and “I think this happened because…” separately. Then ask what else could explain the result.</p></article><article><h3>Unsure where to go next?</h3><p>Return to the process if the problem is unclear. Compare another example if the explanation is unclear. Plan a test if the evidence is unclear.</p></article></div></section>
-  <details class="glossary"><summary>A few terms that help you navigate</summary><dl><dt>Capability</dt><dd>The capacity of a person, team, or human-system arrangement to accomplish valued work under stated conditions, with usable opportunities to act. Capability depends on the coupling of learner performance with system performance; human flourishing supplies its purpose. <a href="/show-your-work/#2-defining-capability-and-its-evidence">Read the working definition in Capability Matters.</a></dd><dt>Learning engineering</dt><dd>A systematic, iterative approach to designing learning experiences and using evidence to improve them.</dd><dt>Transfer</dt><dd>Using what was learned in a different task or setting.</dd><dt>Prototype</dt><dd>A small implementation or proposed design used to examine an assumption.</dd><dt>Instrumentation</dt><dd>Deciding what to observe or record so a result can inform a decision.</dd><dt>Falsifying evidence</dt><dd>A result that gives you a reason to reject or revise an assumption.</dd></dl></details>
- </div>
+<Base title="Learning Map · Capability Matters" active="map" description="Search by case number, chapter, title or topic. Find a reading, working activity, design brief or teaching resource.">
+  <div class="frame library">
+    <header>
+      <p class="kicker">Learning Map</p>
+      <h1>Find a case or activity</h1>
+      <ResourceAbout resource="learning-map" content={{
+        what:'A searchable guide to the casebook, web cases, activities and design briefs.',
+        how:['Enter a case number or a topic. Use the filters to narrow the results.', 'Choose a web case for a short reading or open its page in the textbook. For an activity, open the guide to see what you can try.'],
+        connection:'Learning engineering asks what evidence would justify changing instruction or the conditions of work. Use the map to compare how different teams investigate the same question.'
+      }}/>
+    </header>
+    <div class="layout" id="guide-library">
+      <form role="search" id="filters" hidden>
+        <div class="search">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+          <input type="search" id="guide-search" aria-label="Search by title, domain or capability, case number or chapter" placeholder="Try “Case 15” or “handoff”"/>
+        </div>
+        <div class="types" role="group" aria-label="Resource type">
+          {categories.map(([id,title])=><button type="button" data-type={id} aria-pressed={id==='all'}>{title}</button>)}
+        </div>
+        <div class="fine">
+          <select id="guide-path" aria-label="Chapter or learning topic">
+            <option value="all">All chapters and topics</option>
+            <optgroup label="Casebook chapters" id="chapters">
+              {chapters.map((ch,i)=><option value={'ch-'+(i+1)}>Ch. {i+1} · {ch.title}</option>)}
+              <option value="ch-0">Reference appendix</option>
+            </optgroup>
+            <optgroup label="Activity and design topics" id="topics">
+              {paths.map(p=><option value={p.id}>{p.title}</option>)}
+            </optgroup>
+          </select>
+          <button type="reset">Clear filters</button>
+        </div>
+      </form>
+      <aside id="first-visit">
+        <div class="suggestion">
+          <p class="kicker">First visit</p>
+          <h2>Start at shift change</h2>
+          <p>Two residents have a few minutes to pass on responsibility for a child. What would convince you that the handoff worked?</p>
+          <a href={first} class="action">Try the I-PASS case</a>
+        </div>
+        <div class="side-links">
+          <a href={textbook}>Read the casebook (PDF) →</a>
+          <a href="/case-studies/#casebook">Browse the book by chapter →</a>
+          <a href="/learning-notebook/">My notebook →</a>
+        </div>
+      </aside>
+      <section class="results" aria-label="Resource library">
+        <noscript>Use your browser’s Find command to search the full list below.</noscript>
+        <h2 id="guide-count" role="status" aria-live="polite" aria-atomic="true">All resources</h2>
+        <p id="no-guides" hidden>Try a shorter search or clear the filters to search the whole collection.</p>
+        <ul class="guide-list">
+          {readings.map(({id,chapter,question,title,web})=>{
+            const ref=readingFor(id);
+            const data=web?.data;
+            const label=chapter ? `Case ${id} · Chapter ${chapter}` : `Case ${id} · Appendix`;
+            const topic=[title,data?.title,data?.part,data?.domains.join(' '),studyTopics[id],question,chapter?'casebook textbook':'appendix'].join(' ');
+            return <li data-kind="case" data-case={id} data-chapter={chapter} data-path={`ch-${chapter}`} data-search={topic}>
+              <div class="type">{label}</div>
+              <h3><a href={web?`/case-studies/${web.id}/`:ref.href}>{id===15?'I-PASS at shift change':data?.title||title}{!web&&' →'}</a></h3>
+              <p>{id===15?'At shift change, what would you listen for before the outgoing resident leaves?':data?.teaser||question}</p>
+              <div class="dest">
+                {web&&<a href={`/case-studies/${web.id}/`}>Read online →</a>}
+                <a href={ref.href}>{ref.page} (PDF) →</a>
+              </div>
+            </li>
+          })}
+          {guides.map(g=>{
+            const brief=g.limits.startsWith('Design brief only');
+            const href=g.url.replace('https://capabilitymatters.org/','/');
+            return <li data-id={g.id} data-path={[g.path,...(additionalPaths[g.id] || [])].join(' ')} data-kind={brief?'brief':'activity'} data-search={g.context}>
+              <div class="type">{brief?'Design brief':g.kind==='experiment'?'Experiment':'Working prototype'} · {g.time}</div>
+              <h3><a href={`/guides/${g.id}/`}>{g.title}</a></h3>
+              <p>{g.goal}</p>
+              <div class="dest">
+                <a href={href}>{brief?'Read the brief':'Open activity'} {href.startsWith('/')?'→':'→'}</a>
+                <a href={`/guides/${g.id}/`}>Learning guide →</a>
+                <span data-reflection></span>
+              </div>
+            </li>
+          })}
+          {teaching.map(([title,text,link,page])=><li data-book={link===textbook?'true':undefined} data-kind="teach" data-search="teaching course classroom instructor">
+            <div class="type">{page} · PDF</div><h3><a href={link}>{title} →</a></h3><p>{text}</p>
+          </li>)}
+        </ul>
+        <div id="pager" hidden><button id="prev">← Previous</button><span id="position"></span><button id="next">Next →</button></div>
+      </section>
+    </div>
+  </div>
 </Base>
-<style>
- .map-header{display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;padding:1rem 0 2.5rem;border-bottom:1px solid var(--border)}.map-header h1{max-width:19ch}.lead{font-size:1.25rem}.map-key{align-self:center;padding:1.5rem;background:var(--tint-warm);border-radius:6px}.map-key h2{font-size:1.25rem}.map-key ol{padding-left:1.2rem}.map-key li{margin-bottom:.7rem}.map-key a{font-family:var(--sans);font-weight:600}
- section{padding:2rem 0;border-bottom:1px solid var(--border)}.route{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;padding:0}.route li{border-top:2px solid var(--accent-2);padding-top:.8rem}.route li>span{font:.8rem var(--mono);color:var(--accent-2)}.route h3{margin-top:.5rem}.route p{font-size:.95rem}.small{display:block;font:.8rem/1.5 var(--sans);color:var(--ink-soft)}
- .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}.paths article{padding:.6rem 0}.paths a{font:600 .85rem var(--sans)}.paths button{display:block;background:none;border:0;padding:.7rem 0;text-decoration:underline;color:var(--accent-2);font:.8rem var(--sans);cursor:pointer}
- .filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1rem;background:var(--tint);padding:1rem;margin:1.5rem 0}label{font:600 .85rem var(--sans)}input,select{display:block;width:100%;font:400 .95rem var(--sans);padding:.7rem;margin-top:.5rem;border:1px solid var(--muted);border-radius:4px;background:var(--bg);color:var(--ink)}
- .guide-list{list-style:none;padding:0;margin:0}.guide-list li{display:flex;justify-content:space-between;gap:1.5rem;padding:1.2rem 0;border-bottom:1px solid var(--border)}.guide-list li[hidden]{display:none}.guide-list h3{margin:.3rem 0}.guide-list p{max-width:48rem;margin:0;font-size:.95rem}.reflection-status{font:.8rem var(--sans);color:var(--accent-2);white-space:nowrap;padding-top:1.7rem}
- .stuck-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}.glossary{padding:2rem 0}.glossary summary{font-family:var(--sans);font-weight:600;cursor:pointer}dt{font-weight:600;margin-top:1rem}dd{margin-left:0;max-width:45rem}
- @media(max-width:850px){.map-header{grid-template-columns:1fr;gap:1rem}.route{grid-template-columns:1fr}.route li{display:flex;gap:1rem}.route h3{margin-top:0}.paths{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr}.stuck-grid{grid-template-columns:1fr}}
- @media(max-width:550px){.paths{grid-template-columns:1fr}.guide-list li{display:block}.reflection-status{display:block;padding-top:.5rem}}
-</style>
 <script>
- import {readNotebook} from '../lib/learning-notebook';
- const search=document.querySelector<HTMLInputElement>('#guide-search')!;
- const path=document.querySelector<HTMLSelectElement>('#guide-path')!;
- const kind=document.querySelector<HTMLSelectElement>('#guide-kind')!;
- const rows=Array.from(document.querySelectorAll<HTMLElement>('.guide-list li'));
- function filter(){const query=search.value.trim().toLowerCase();let count=0;rows.forEach(row=>{row.hidden=!(row.dataset.search!.includes(query)&&(path.value==='all'||row.dataset.path!.split(' ').includes(path.value))&&(kind.value==='all'||row.dataset.kind===kind.value));if(!row.hidden)count++;});document.querySelector('#guide-count')!.textContent=`${count} ${count===1?'resource':'resources'}`;document.querySelector<HTMLElement>('#no-guides')!.hidden=count>0;}
- const savedFilters = sessionStorage.getItem('learning-map-filters');
- if(savedFilters){try{const saved=JSON.parse(savedFilters);search.value=saved.search || '';path.value=saved.path || 'all';kind.value=saved.kind || 'all';filter();}catch(error){console.warn('Could not restore learning map filters', error);}}
- document.querySelector('.filters')!.addEventListener('submit',event=>event.preventDefault());[search,path,kind].forEach(el=>el.addEventListener('input',()=>{filter();sessionStorage.setItem('learning-map-filters',JSON.stringify({search:search.value,path:path.value,kind:kind.value}));}));
- document.querySelectorAll<HTMLButtonElement>('[data-path]:is(button)').forEach(button=>button.addEventListener('click',()=>{path.value=button.dataset.path!;search.value='';kind.value='all';filter();sessionStorage.setItem('learning-map-filters',JSON.stringify({search:search.value,path:path.value,kind:kind.value}));document.querySelector('#guide-library')!.scrollIntoView();search.focus({preventScroll:true});}));
- const notes=readNotebook();rows.forEach(row=>{if(row.dataset.id && notes[row.dataset.id])row.querySelector('[data-reflection]')!.textContent='Reflection saved';});
+  import {startMap} from '../lib/map';
+  startMap();
 </script>
+<style>
+.library{padding:3.25rem 0 4rem}
+.library header{margin-bottom:1.6rem;max-width:48rem}
+h1{margin-top:1rem}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,30%);align-items:start;column-gap:7%}
+aside{grid-column:2;grid-row:1/3}
+.results{grid-column:1}
+.layout:has(form[data-active]) .suggestion{display:none}
+.suggestion{background:var(--tint);padding:1.85rem;border-top:3px solid var(--accent-2)}
+.suggestion h2{font-size:2rem;margin:1.15rem 0 .75rem}
+.suggestion p:not(.kicker){font-size:1.06rem;margin-bottom:1.35rem}
+.side-links{display:grid;padding:.85rem 0}
+.side-links a{padding:.95rem .1rem;border-bottom:1px solid var(--border);text-decoration:none;font-weight:600}
+.side-links a:hover{text-decoration:underline}
+.search{display:flex;align-items:center;gap:.9rem;background:white;border:1px solid #718988;border-radius:.35rem;padding:.3rem 1rem}
+.search svg{color:var(--accent-2);flex:none}
+.search:focus-within{outline:2px solid var(--accent-2)}
+.search input{width:100%;padding:.6rem 0;font-size:1.08rem;border:none;outline:none;box-shadow:none}
+.types,.fine,.dest,#pager:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.types{margin:1.2rem 0 .85rem}
+button,select{border:1px solid #9dafa9;padding:.5rem .9rem;background:transparent;border-radius:.32rem;font-size:.96rem;font-weight:550;min-height:2.65rem}
+button:hover{background:var(--tint)}
+button[aria-pressed=true]{background:var(--accent-2);color:white;border-color:var(--accent-2)}
+.fine{justify-content:space-between}
+.fine button,.fine select{border:none;font-size:.93rem;padding:.45rem 0;color:var(--accent-2)}
+.fine select{max-width:75%}
+.fine button{margin-left:auto;text-decoration:underline;text-underline-offset:.25rem}
+#guide-count{font:500 .96rem var(--sans);letter-spacing:0;color:var(--muted);margin:1.25rem 0 .75rem}
+.guide-list{list-style:none;padding:0}
+.guide-list li{border-top:1px solid var(--border);padding:1.35rem 0}
+.type{font-size:.8rem;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;font-weight:650}
+h3{font-size:1.8rem;margin:.35rem 0}
+h3 a{color:var(--ink);text-decoration:none}
+h3 a:hover{text-decoration:underline}
+.guide-list p{max-width:60ch;color:var(--ink-soft)}
+.dest{margin-top:.65rem;gap:.4rem 1.5rem;font-size:.95rem;font-weight:550}
+#pager:not([hidden]){justify-content:space-between;border-top:1px solid var(--border);padding-top:1rem}
+button:disabled{cursor:default;opacity:.65}
+@media(max-width:51rem){
+ .library{padding:2rem 0}.layout{display:flex;flex-direction:column;gap:0;align-items:stretch}
+ h1{font-size:clamp(2rem,9vw,3.2rem)}.library header{margin-bottom:1rem}
+ .suggestion{padding:1.25rem}.suggestion h2{font-size:1.75rem;margin:.6rem 0 .35rem}
+ .suggestion p:not(.kicker){font-size:1rem;margin-bottom:.8rem}
+ .layout:has(form[data-active]) aside{order:2;margin-top:2rem}
+
+ .side-links{display:none}
+ .search input{font-size:1rem}
+ .types{gap:.4rem;margin:.75rem 0 .3rem}
+ button{padding:.45rem .55rem;font-size:.88rem}
+ .fine{margin-bottom:.8rem}.fine select{max-width:100%;width:100%}.fine button{min-height:2.1rem;padding:.2rem 0}.fine{gap:0}
+ .guide-list li{padding:1rem 0}
+}
+</style>

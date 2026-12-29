@@ -1,9 +1,7 @@
 ---
 import { readingFor, textbook } from "../../lib/casebook";
 import ResourceAbout from "../../components/ResourceAbout.astro";
-// Case-study detail page. One route per case in the collection; the structured
-// salient fields render in a fixed order so the cases read consistently,
-// with the MDX body (site-voice narrative) rendered in the lead slot.
+// These prompts invite a decision. The accounts and evidence come from the reviewed case files.
 import FoundationCheck from "../../components/FoundationCheck.astro";
 import Base from "../../layouts/Base.astro";
 import LensBar from "../../components/LensBar.astro";
@@ -15,7 +13,8 @@ import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
   const cases = await getCollection("case-studies", (c) => !c.data.draft);
-  return cases.map((entry) => ({
+  // I-PASS has a separate template with the study figure.
+  return cases.filter(c => c.data.sourceCase !== 15).map((entry) => ({
     params: { slug: entry.id },
     props: { entry, related: cases.find(c => c.id !== entry.id && c.data.partNumber === entry.data.partNumber) },
   }));
@@ -25,96 +24,56 @@ const { entry, related } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 const reading = readingFor(d.sourceCase);
+const decisions:Record<number,string> = {
+  1: 'The display reports an underdose and offers a retry. What independent check would you want before the operator could proceed?',
+  19: 'A nurse sees a sterile step missed during a procedure. What would give the nurse a real chance to stop the team and correct it?',
+  43: 'A clinic receives a referral by text. How would you find out whether the family could reach care in time?',
+  53: 'Before a district shares student records with a new service, what should families be able to see, question and refuse?',
+  67: 'Students are doing well with an algebra tutor. What would you ask them to do next to see which ideas they can use on their own?',
+  91: 'Two universities want different features in a learning dashboard. What would you ask students and instructors before deciding which to build?',
+  97: 'An automated system acts on a faulty reading. What would the crew need to recognize the problem and regain control in the time available?',
+  117: 'You want to know whether crew members can challenge a risky decision. What would you observe during a flight simulation?',
+  130: 'A crew member reports a threat. What should the commander be able to check before acting on that report?',
+  140: 'An officer has passed an assessment ashore. What evidence would you still want before assigning responsibility at sea?',
+  141: 'A trainee solves a fault with help from a digital tutor. Which unfamiliar repair would convince you the trainee is ready for field work?',
+  143: 'One server may have missed a software update. What should prevent trading from starting, and who can halt it once it starts?',
+  154: 'Operators are reviewing a digital replacement for familiar controls. Which task would you ask them to perform before approving the design?',
+  155: 'A worker signals a problem as the line keeps moving. Who needs to respond, and when should production stop?',
+  163: 'Two pressure readings point to different conclusions. What would have to be resolved before you let the operation continue?',
+  173: 'A replacement part meets the specification. What records will a future crew need to verify that the submarine is still safe?',
+  184: 'A branch operator disputes a shortfall in the accounts. Who can investigate the system itself before anyone is held responsible?',
+  194: 'Agencies rely on the same data exchange. How would you move one service to a new version without disrupting the others?',
+};
+const decision=decisions[d.sourceCase];
+if(!decision)throw new Error('Missing decision for '+entry.id);
 const teachingRole = CASE_ROLES[d.teachingRole];
 ---
 
 <Base title={`${d.title} · LENS Case Studies`} active="case-studies">
-  <article class="case container">
-    <div class="title-row">
-      <CaseIcon slug={entry.id} label={d.title} size={56} />
-      <div>
-        <div class="eyebrow">
-          {d.part} · {reading.label}
-        </div>
-        <h1>{d.title}</h1>
-<ResourceAbout resource={`case-${entry.id}`} content={{
-      what: `A documented case about ${d.title}. ${d.impact}`,
-      how: [
-        'Read the narrative and five beats, keeping the disclosures and scope limits in view.',
-        'Compare the LE insight with the LENS approach. Identify the system condition that changed what people could do, then check the cited evidence before applying the lesson elsewhere.'
-      ],
-      connection: `${d.leInsight} ${d.lensApproach}`,
-    }} />
-      </div>
-    </div>
-    <div class="meta">
-      <span>{d.year}</span>
-      {d.domains.map((dom) => <span class="dom">{dom}</span>)}
-    </div>
-
-    <p class="reading">
-      {reading.after && <>First read <a href={textbook + "#page=" + reading.after.page}>{reading.after.title} (p. {reading.after.page})</a>. Then compare with </>}
-      <a href={reading.href}>{reading.after ? d.title : "Read Case " + d.sourceCase} · {reading.page} (PDF)</a>
-    </p>
-    <p class="impact"><strong>Impact.</strong> {d.impact}</p>
-    <p class="teaching-role"><strong>{teachingRole.label}.</strong> {teachingRole.description}</p>
-
-    <div class="ask-row">
-      <AskAI
-        title={d.title}
-        year={d.year}
-        domains={d.domains}
-        impact={d.impact}
-        leInsight={d.leInsight}
-        lensApproach={d.lensApproach}
-        lensAnchor={d.lensAnchor}
-        coi={d.coi}
-        evidenceFlag={d.evidenceFlag}
-        summary={d.summary}
-        competingReadings={d.competingReadings}
-        scopeLimit={d.scopeLimit}
-        teachingRole={d.teachingRole}
-        sources={d.sources}
-        variant="button"
-      />
-      <span class="ask-note">Opens a new chat prefilled with this case — explore it in your own context.</span>
-    </div>
-
-    <Disclosure coi={d.coi} evidenceFlag={d.evidenceFlag} />
-
-    <FoundationCheck context="case" compact />
-    <div class="lead">
-      <Content />
-    </div>
-
-    <section class="brief">
-      <h2>In brief</h2>
-      <p>{d.summary}</p>
-    </section>
-
-    <section class="beats" aria-label="The case in five beats">
-      <h2>The case in five beats</h2>
-      <ol>
-        {d.beats.map((b) => <li>{b}</li>)}
-      </ol>
-    </section>
-
-    <section class="lens">
-      <div class="lens-eyebrow">The Learning Engineering Lens</div>
-      <div class="lens-pair">
-        <div>
-          <h3>LE insight</h3>
-          <p>{d.leInsight}</p>
-        </div>
-        <div>
-          <h3>LENS approach</h3>
-          <p>{d.lensApproach}</p>
-        </div>
-      </div>
-      <LensBar anchor={d.lensAnchor} />
-      {d.leoAnchor && <p class="objectives">LENS educational objectives · {d.leoAnchor} · <a href={textbook + "#page=277"}>Course planning guide (PDF, p. 277)</a></p>}
-    </section>
-
+  <article class="case frame">
+    <a class="back" href="/learning-map/">← Learning Map</a>
+    <header>
+      <p class="kicker">Case {d.sourceCase} · {d.year} · {d.part}</p>
+      <h1>{d.title}</h1>
+      <ResourceAbout resource={`case-${entry.id}`} content={{
+        what: `A decision exercise based on the published record for ${d.title}.`,
+        how: ['Decide what you would do before opening the account.', 'Check the sources and limits. Identify a condition that could change your answer.'],
+        connection: d.leInsight
+      }}/>
+    </header>
+    <div class="spread">
+      <div class="column">
+        <section class="decision">
+          <h2 class="kicker">Your decision</h2>
+          <p>{decision}</p>
+        </section>
+        <Disclosure coi={d.coi} evidenceFlag={d.evidenceFlag} />
+        <details id="account">
+          <summary>Read the case and evidence</summary>
+          <div class="lead"><Content /></div>
+          <h2>What the record shows</h2>
+          <p>{d.summary}</p>
+          <p class="impact">{d.impact}</p>
     {d.competingReadings.length > 0 && (
       <section class="contested">
         <h2>Competing readings</h2>
@@ -135,6 +94,13 @@ const teachingRole = CASE_ROLES[d.teachingRole];
       </section>
     )}
 
+          <h2>Return to your decision</h2>
+          <p>{d.leInsight}</p>
+          <p>Which part of your answer would you keep? What would change if a different team faced the same decision?</p>
+        </details>
+        <details id="sources">
+          <summary>Sources and limits</summary>
+          {d.scopeLimit && <p>{d.scopeLimit}</p>}
     <section class="sources">
       <h2>Sources and evidence</h2>
       <ul>
@@ -142,193 +108,89 @@ const teachingRole = CASE_ROLES[d.teachingRole];
       </ul>
     </section>
 
-    <section><h2>Continue exploring</h2>{related && <p>Compare this case with <a href={`/case-studies/${related.id}/`}>{related.data.title}</a>.</p>}<p><a href="/learning-map/">Find a related activity on the learning map →</a></p></section>
-    <footer class="case-foot">
-      <a href={import.meta.env.BASE_URL + "case-studies/#casebook"}>Find a chapter in <em>Capability Matters</em></a>
-      <a href={import.meta.env.BASE_URL + "case-studies/"}>← All case studies</a>
-    </footer>
+        </details>
+        <details id="teaching">
+          <summary>Teaching notes and discussion</summary>
+          <p><strong>{teachingRole.label}.</strong> {teachingRole.description}</p>
+          <h2>Five points for discussion</h2>
+          <ol>{d.beats.map(b=><li>{b}</li>)}</ol>
+          <h2>How we would approach the problem</h2>
+          <p>{d.lensApproach}</p>
+          <LensBar anchor={d.lensAnchor} />
+          {d.leoAnchor && <p class="objectives">{d.leoAnchor} · <a href={textbook + "#page=277"}>Course planning guide (PDF, p. 277)</a></p>}
+    <div class="ask-row">
+      <AskAI
+        title={d.title}
+        year={d.year}
+        domains={d.domains}
+        impact={d.impact}
+        leInsight={d.leInsight}
+        lensApproach={d.lensApproach}
+        lensAnchor={d.lensAnchor}
+        coi={d.coi}
+        evidenceFlag={d.evidenceFlag}
+        summary={d.summary}
+        competingReadings={d.competingReadings}
+        scopeLimit={d.scopeLimit}
+        teachingRole={d.teachingRole}
+        sources={d.sources}
+        variant="button"
+      />
+      <span class="ask-note">Opens Claude with the case evidence and discussion questions.</span>
+    </div>
+
+        </details>
+        <FoundationCheck context="case" compact />
+        <section class="next">
+          <h2>Where next?</h2>
+          {related && <a href={`/case-studies/${related.id}/`}>Compare with {related.data.title} →</a>}
+          <a href="/learning-map/">Return to the Learning Map →</a>
+        </section>
+      </div>
+      <aside class="book-link">
+        <CaseIcon slug={entry.id} label={d.title} size={44}/>
+        <p>{reading.label}</p>
+    <p class="reading">
+      {reading.after && <>First read <a href={textbook + "#page=" + reading.after.page}>{reading.after.title} (p. {reading.after.page})</a>. Then compare with </>}
+      <a href={reading.href}>{reading.after ? d.title : "Read Case " + d.sourceCase} · {reading.page} (PDF)</a>
+    </p>
+        <a href="/case-studies/#casebook">Browse by chapter →</a>
+        <div class="fields">{d.domains.map(dom=><span class="dom">{dom}</span>)}</div>
+      </aside>
+    </div>
   </article>
 </Base>
-
 <style>
-  .case { max-width: 44rem; }
-  .reading, .objectives { font: .96rem/1.5 var(--sans); }
-  .title-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-bottom: 0.5rem;
-  }
-  .title-row .eyebrow { margin-bottom: 0.5rem; }
-  .title-row :global(.case-icon) { color: var(--accent-2); }
-  h1 { margin-bottom: 0.5rem; }
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: baseline;
-    font-family: var(--sans);
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-bottom: 1.4rem;
-  }
-  .dom {
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 0.68rem;
-    color: var(--accent);
-    background: var(--tint-warm);
-    padding: 0.12rem 0.45rem;
-    border-radius: 2px;
-  }
-  .impact {
-    font-size: 1.05rem;
-    line-height: 1.55;
-    padding: 0.7rem 0 0.7rem 1rem;
-    border-left: 3px solid var(--accent);
-    max-width: none;
-  }
-  .impact strong { color: var(--accent); }
-  .teaching-role { color: var(--ink-soft); margin: 0 0 1rem; }
-  .sources li { margin-block: 0.45rem; overflow-wrap: anywhere; }
-
-  .ask-row {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    flex-wrap: wrap;
-    margin: 1.2rem 0;
-  }
-  .ask-note {
-    font-family: var(--sans);
-    font-size: 0.78rem;
-    color: var(--muted);
-    max-width: 22rem;
-  }
-
-  .lead { font-size: 1.12rem; line-height: 1.75; margin: 1.8rem 0 2.2rem; }
-  .lead :global(p) { max-width: none; }
-  .lead :global(p:first-child)::first-letter {
-    font-family: var(--serif);
-    font-size: 3.1rem;
-    line-height: 0.8;
-    float: left;
-    padding: 0.1rem 0.6rem 0 0;
-    color: var(--accent);
-  }
-
-  section { margin: 2.2rem 0; }
-  h2 {
-    font-size: 1.25rem;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 0.4rem;
-    margin-bottom: 0.9rem;
-  }
-  .brief p { font-size: 1.02rem; line-height: 1.7; max-width: none; }
-
-  .beats ol {
-    list-style: none;
-    counter-reset: beat;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-  .beats li {
-    counter-increment: beat;
-    position: relative;
-    padding: 0.75rem 0 0.75rem 2.6rem;
-    border-bottom: 1px solid var(--border);
-    font-size: 1rem;
-    line-height: 1.5;
-    max-width: none;
-  }
-  .beats li:last-child { border-bottom: none; }
-  .beats li::before {
-    content: counter(beat);
-    position: absolute;
-    left: 0;
-    top: 0.7rem;
-    font-family: var(--sans);
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--accent-2);
-    width: 1.7rem;
-    height: 1.7rem;
-    display: inline-grid;
-    place-items: center;
-    border: 1.5px solid var(--accent-2);
-    border-radius: 50%;
-  }
-
-  .lens {
-    background: var(--tint);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 1.4rem 1.5rem 1.6rem;
-  }
-  .lens-eyebrow {
-    font-family: var(--sans);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent-2);
-    margin-bottom: 1rem;
-  }
-  .lens-pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    margin-bottom: 1.4rem;
-  }
-  .lens-pair h3 { font-size: 0.95rem; margin-bottom: 0.4rem; }
-  .lens-pair p { font-size: 0.92rem; line-height: 1.6; color: var(--ink-soft); max-width: none; }
-  .contested-note {
-    font-family: var(--sans);
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-bottom: 0.9rem;
-    max-width: none;
-  }
-  .contested ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-  .contested li {
-    padding: 0.6rem 0 0.6rem 0.95rem;
-    border-left: 2px solid var(--border);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    max-width: none;
-  }
-  .scope p {
-    font-size: 0.98rem;
-    line-height: 1.65;
-    padding: 0.7rem 0 0.7rem 1rem;
-    border-left: 3px solid var(--muted);
-    max-width: none;
-  }
-
-  .case-foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.6rem;
-    margin-top: 2.5rem;
-    padding-top: 1.2rem;
-    border-top: 1px solid var(--border);
-    font-family: var(--sans);
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-
-  @media (max-width: 620px) {
-    .lens-pair { grid-template-columns: 1fr; gap: 1rem; }
-    .lens { padding: 1.1rem 1.1rem 1.3rem; }
-  }
+.case{max-width:66rem;padding:2rem 0}
+.back{font-weight:550;font-size:.96rem;text-decoration:none}
+header{margin:2rem 0 1rem}
+h1{margin:1rem 0 0;max-width:25ch}
+.spread{display:grid;grid-template-columns:minmax(0,42rem) minmax(13rem,1fr);gap:7%;align-items:start}
+.decision{border-radius:.45rem;background:#103c44;color:white;padding:1.7rem 2rem;margin:0 0 1.2rem}
+.decision h2{color:#ffcf8a;font:700 .82rem var(--sans);letter-spacing:.12em}
+.decision p{font:1.6rem/1.32 var(--serif);margin:0}
+.book-link{border-left:1px solid var(--border);padding:.75rem 0 .75rem 1.65rem}
+.book-link p:first-of-type{margin:.75rem 0;font-weight:600}
+.fields{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:1rem}
+.dom{background:var(--tint);padding:.25rem .55rem;font-size:.92rem}
+.column>details,.next{padding:1rem 0;border-top:1px solid var(--border)}
+.column>details>summary{font-weight:600;color:var(--accent-2);font-size:1.08rem}
+.column>details[open]>summary{margin-bottom:1.2rem}
+#account{border-top:none;padding-top:0}
+#account summary{width:fit-content;padding:.85rem 1.2rem;background:var(--accent-2);color:white;border-radius:.4rem;font-size:1rem}
+#account summary:hover{background:var(--ink)}
+#account p,.lead :global(p){font:1.38rem/1.48 var(--serif);margin-bottom:1rem}
+.column h2:not(.kicker){font-size:1.85rem;margin:1.4rem 0 .65rem}
+.scope{padding:.25rem 1.4rem;background:var(--tint);border-left:3px solid var(--accent-2)}
+.column li{margin:.55rem 0}
+.ask-note{display:block;font-size:.94rem;margin-top:.7rem;color:var(--muted)}
+.objectives{margin:1rem 0}
+.next a{display:block;width:fit-content;margin:.8rem 0}
+@media(max-width:51rem){
+ .case{padding:1.25rem 0}header{margin:1.3rem 0 .3rem}
+ .spread{display:flex;flex-direction:column;gap:1rem}.column{width:100%}
+ .decision{padding:1.2rem}.decision p{font-size:1.4rem}
+ .book-link{border:0;border-top:1px solid var(--border);padding:1rem 0;width:100%}
+ .book-link :global(svg){display:none}
+}
 </style>

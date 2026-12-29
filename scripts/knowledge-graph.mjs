@@ -83,7 +83,8 @@ function caseStudy(ctx) {
 /** @param {Page} ctx @returns {void} Match the public Learning Map filters, including multiple paths per resource. */
 function paths(ctx) {
   const { nodes, page, $ } = ctx;
-  for (const option of $('#guide-path option')) {
+  // Book chapters point to PDF folios. Only topic groups are learning paths.
+  for (const option of $('#guide-path #topics option')) {
     const key = $(option).attr('value');
     if (key === 'all') continue;
     const path = entity(nodes, graphURL + '#path-' + key, 'LearningPath', $(option).text());

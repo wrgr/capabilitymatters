@@ -1,286 +1,116 @@
 ---
-// Motivation invites a community to examine capability across roles and domains.
-import CapabilityFoundations from "../components/CapabilityFoundations.astro";
-import Base from "../layouts/Base.astro";
-import { Image } from "astro:assets";
-import learningEngineeringTeam from "../assets/learning-engineering-team.png";
-import "../styles/home.css";
-import "../styles/motivation.css";
-import "../styles/toolbox.css";
-
-// Complementary areas of practice, rather than a second competency framework.
-const toolbox = [
-  { name: "Learning design", purpose: "Shape practice, feedback and support around the work people need to do." },
-  { name: "Learning sciences & research", purpose: "Draw on evidence about how people learn, retain and transfer what they know." },
-  { name: "AI & emerging technology", purpose: "Test how new technology can support learning and work." },
-  { name: "Data & learning analytics", purpose: "Make progress, capability gaps and consequences visible." },
-  { name: "Human–machine teaming", purpose: "Define roles, oversight and recovery when people and technology work together." },
-  { name: "Systems engineering & design thinking", purpose: "Connect requirements, people, tools and workflows; test assumptions in context." },
-  { name: "Communication & leadership", purpose: "Build shared understanding and coordinate decisions across a team." },
-  { name: "Ethics & compliance", purpose: "Examine rights, access, responsibilities and constraints throughout the work." },
-  { name: "Domain application", purpose: "Bring the realities of the job and the experience of the people affected." },
+/** Introduce capability through an AI-assisted rehearsal and link to the book and library. */
+import HandoffPractice from '../components/HandoffPractice.astro';
+import Base from '../layouts/Base.astro';
+import {textbook, appendix} from '../lib/casebook';
+const paths = [
+  { title:'Read a case', url:'case', text:'Make a decision, then compare it with the evidence.' },
+  { title:'Try an activity', url:'activity', text:'Change one condition and see how the work changes.' },
+  { title:'Review a design', url:'brief', text:'Examine a proposed solution and decide how to test it.' },
+  { title:'Plan a class', url:'teach', text:'Choose a reading, a worksheet or a discussion prompt.' },
 ];
-
-const base = import.meta.env.BASE_URL;
-const LENS_PROGRAM_URL =
-  "https://education.jhu.edu/masters-programs/master-of-education-in-learning-design-and-technology/learning-engineering-next-generation-systems-concentration/";
-const LECOMMONS_URL = "https://lecommons.org";
-// One-page slick sheet, rendered from slick-sheet/lens-slick-sheet.html by
-// scripts/build-slick-sheet.sh. Replaces the May 2026 white-paper overview.
-// The two-page companion is deliberately not linked here yet — it lives
-// unlisted at about/what-you-will-do/ until the program announces it.
-const OVERVIEW_PDF_URL = base + "LENS_Overview_Aug2026.pdf";
 ---
-
-<Base
-  title="Motivation · Capability Matters"
-  description="Why human capability belongs in system design. Explore the motivation for Capability Matters and the Johns Hopkins LENS pathway."
-  active="motivation"
-  pageTheme="warm"
-  visualTheme="workshop"
->
-  <link slot="head" rel="canonical" href="https://capabilitymatters.org/" />
-  <link
-    slot="head"
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap"
-  />
-
-  <div class="motivation-layout">
-    <div class="motivation-main">
-  <section class="hero" id="argument">
-    <p class="workshop-kicker">People. Systems. Possibility.</p>
-    <h1>System performance depends on <em>what people can do.</em></h1>
-    <p class="hero-bridge motivation-purpose">Capability Matters brings people together around a shared question: how do we help people do work that matters? Explore cases, labs and design briefs, bring your experience, and help us test what works.</p>
-    <p class="hero-bridge">Learning engineering connects human flourishing, learning sciences and systems engineering to improve capability. You don't need to call yourself a learning engineer to take part.</p>
-    <div class="workshop-actions"><a class="workshop-primary" href={base + "learning-map/"}>Find your starting point →</a><a href={base + "case-studies/"}>Explore a real case →</a></div>
-  </section>
-
-  <section class="evidence-studio" aria-labelledby="evidence-studio-title">
-    <div class="evidence-studio-intro">
-      <p class="workshop-kicker">Try a judgment call</p>
-      <h2 id="evidence-studio-title">What counts as <em>ready?</em></h2>
-      <p>A team has finished its training. What evidence would you ask for before putting a new capability to work?</p>
-      <a href={base + "show-your-work/#6-what-counts-as-enough-evidence"}>Explore what evidence can tell us →</a>
-    </div>
-    <div class="evidence-choices">
-      <details><summary>Completion records</summary><p>Completion shows participation. To assess readiness, also observe people doing representative work under the expected conditions.</p></details>
-      <details><summary>Performance on representative work</summary><p>Observe the work, including exceptions and recovery. Record the tools, help and conditions so the capability claim matches the evidence.</p></details>
-      <details><summary>A confidence survey</summary><p>Confidence can reveal concerns and guide support. Compare it with observed performance before using it as evidence of readiness.</p></details>
-    </div>
-  </section>
-
-  <section class="explore-collection" aria-labelledby="explore-title">
-    <h2 id="explore-title">Explore capability in practice</h2>
-    <div class="explore-grid">
-      <article><h3><a href={base + "case-studies/"}>Case studies</a></h3><p>Compare real decisions, outcomes and evidence. <a href={base + "case-studies/#casebook"}>Read the casebook and reference appendix →</a></p><a href={base + "case-studies/i-pass-handoff-bundle/"}>Explore the I-PASS handoff case →</a></article>
-      <article><h3><a href={base + "experiments/"}>Experiments</a></h3><p>Explore ideas through labs and projects.</p><a href={base + "andon/"}>Try the Andon Operations Lab →</a></article>
-      <article><h3><a href={base + "problems-to-prototypes/"}>Prototypes</a></h3><p>Examine capability gaps and test possible designs.</p><a href={base + "prototypes/clinical-reasoning-calibration/"}>Try clinical reasoning calibration →</a></article>
-    </div>
-  </section>
-
-  <section class="community-invitation" aria-labelledby="community-title">
-    <h2 id="community-title">There is a place for you here.</h2>
-    <p>Whatever your role, your view of the work belongs in the conversation.</p>
-    <ul class="community-roles">
-      <li><h3>Learners &amp; students</h3><p>Bring your questions and experience of learning. Try a case or lab and tell us what helps.</p></li>
-      <li><h3>Educators, trainers &amp; coaches</h3><p>Share what learners need, how you support them, and where learning breaks down.</p></li>
-      <li><h3>Practitioners &amp; frontline teams</h3><p>Whether you care for patients, operate equipment, maintain systems or deliver services, bring the realities of the job.</p></li>
-      <li><h3>Designers, engineers &amp; technologists</h3><p>Connect tools, workflows and learning. Make the assumptions in a design visible and testable.</p></li>
-      <li><h3>Researchers &amp; evaluators</h3><p>Help us ask better questions, examine evidence and distinguish promising ideas from demonstrated results.</p></li>
-      <li><h3>Leaders &amp; workforce partners</h3><p>Bring decisions about resources, readiness, opportunity and the conditions people need to succeed.</p></li>
-      <li><h3>Families, communities &amp; public partners</h3><p>Help define what matters, who benefits and whose experience a system may overlook.</p></li>
-    </ul>
-    <p class="community-next"><a href={base + "case-studies/"}>Explore a case together</a> · <a href={LECOMMONS_URL} target="_blank" rel="noopener">Connect with the learning engineering community</a></p>
-  </section>
-
-  <section class="statement right">
-    <h2>Human capability belongs <em>in the design.</em></h2>
-    <p>
-      Hardware gets reliability analysis. Software gets tested to specification. Human capability needs the same attention, from the first design decisions through operation and revision.
-    </p>
-  </section>
-
-  <section class="statement">
-    <h2>Capability is a systems engineering problem.</h2>
-    <p>
-      How people develop, retain, and transfer operational competence is as tractable as any other engineering domain—when you bring the right methods, the right evidence, and the right integration into the system lifecycle.
-    </p>
-  </section>
-
-
-  <section class="statement right">
-    <h2>Decision-grade evidence. <em>Not opinions about training.</em></h2>
-    <p>
-      Can you prove your people are ready? Not with completion rates or satisfaction scores. With evidence that links learning interventions to operational outcomes—evidence rigorous enough to drive design decisions.
-    </p>
-  </section>
-
-    </div>
-  <aside class="motivation-stats" aria-labelledby="stats-title">
-    <h2 id="stats-title">What is at stake</h2>
-    <div class="evidence-cell">
-      <div class="num">250K+</div>
-      <div class="unit">estimated deaths per year</div>
-      <p>estimated annual U.S. deaths attributed to medical error in a 2016 analysis. The authors call for better measurement and attention to system failures.</p>
-      <div class="cite"><a href="https://www.bmj.com/content/353/bmj.i2139">Makary &amp; Daniel, <em>BMJ</em>, 2016</a></div>
-    </div>
-    <div class="evidence-cell">
-      <div class="num">~10yr</div>
-      <div class="unit">of unmet training requirements</div>
-      <p>GAO reported in 2024 that Marine Corps training ranges in the Indo-Pacific had been unable to meet all training requirements for almost a decade.</p>
-      <div class="cite"><a href="https://www.gao.gov/assets/gao-24-107463.pdf">GAO-24-107463, 2024 (PDF)</a></div>
-    </div>
-    <div class="evidence-cell">
-      <div class="num">$100M</div>
-      <div class="unit">in funding; the initiative closed</div>
-      <p>The inBloom initiative received $100 million in funding. Its closure raises questions about privacy, governance and public trust alongside technical design.</p>
-      <div class="cite"><a href="https://datasociety.net/wp-content/uploads/2017/02/InBloom_feb_2017.pdf">Data &amp; Society, 2017 (PDF)</a></div>
-    </div>
-  </aside>
-  </div>
-
-  <figure class="community-banner">
-    <Image
-      src={learningEngineeringTeam}
-      widths={[480, 768, 1200, 1600, 2098]}
-      sizes="(min-width: 76rem) 71rem, 100vw"
-      format="webp"
-      quality={90}
-      alt="Six people collaborate around a table with laptops and diagrams. Books name learning sciences, systems thinking, evidence and evaluation, human-centered design, and technology and AI; a board shows design, test, learn and improve."
-      fetchpriority="high"
-      loading="eager"
-      decoding="async"
-    />
-    <figcaption>Our competency toolbox brings learning sciences, systems thinking, evidence, human-centered design and technology together. Interdisciplinary learning engineering teams combine these tools to design, test, learn and improve.</figcaption>
-  </figure>
-
-  <CapabilityFoundations />
-
-  <section class="toolbox-feature" aria-labelledby="toolbox-heading">
-    <div class="toolbox-feature-header">
-      <div class="toolbox-feature-copy">
-        <p class="toolbox-eyebrow">Learning engineering in practice</p>
-        <h2 id="toolbox-heading">The right tools, <em>working together.</em></h2>
-        <p>Learning engineering brings complementary methods and expertise together around a capability challenge. Skills can span domains, and these examples represent only some of the fields and forms of expertise that can contribute.</p>
+<Base active="home" title="Capability Matters · Learning engineering in practice"
+ description="What can we do now that we couldn’t do before? Explore how people can use new technology to build better systems and promote human flourishing.">
+  <section class="opening">
+    <div class="frame spread">
+      <div class="intro">
+        <p class="kicker">Learning engineering in practice</p>
+        <h1>What can we do now <em>that we couldn’t do before?</em></h1>
+        <p class="question">Our goal is to build systems that help people flourish. Can a teacher use new technology to turn a student’s question into tomorrow’s lesson? Can a family get an answer in time to act?</p>
+        <div class="choices">
+          <a class="action" href="#rehearsal">Try the rehearsal</a>
+          <a class="text-link" href="/learning-map/?reset=1">Learning Map</a>
+        </div>
       </div>
-      <img class="toolbox-illustration" src={base + "learning-engineering-toolbox.svg"} width="1140" height="580" loading="lazy" decoding="async" alt="" />
-    </div>
-    <ul class="toolbox-tools" aria-label="Complementary methods and expertise">
-      {toolbox.map((tool) => (
-        <li>
-          <h3>{tool.name}</h3>
-          <p>{tool.purpose}</p>
-        </li>
-      ))}
-    </ul>
-    <p class="toolbox-shared-purpose">No one person needs to master every tool. Bring your expertise and work with others to connect it. The learning engineering flower shows how a team can combine expertise around shared understanding of learners and stakeholders. <a href={base + "agentic-le/roles/"}>Explore the team flower →</a> <a href={base + "approach/"}>Follow the design process →</a></p>
-  </section>
-
-  <section class="domains" id="domains" aria-roledescription="carousel" aria-labelledby="domains-title">
-    <div class="domains-header">
-      <h2 id="domains-title">Find your domain. Bring your experience.</h2>
-      <p>Use these resources to explore a question from your work. Browse the domains with the buttons, keyboard arrows or a swipe.</p>
-    </div>
-    <p class="domain-invitation">These domains are examples of where capability work happens. Bring your own field, experience and challenge, and use what helps.</p>
-    <div class="domain-controls" aria-label="Browse domains"><button type="button" data-domain-direction="-1" aria-controls="domain-carousel" aria-label="Previous domain">← Previous</button><span id="domain-position" aria-live="polite" aria-atomic="true">1 of 7 · Healthcare</span><button type="button" data-domain-direction="1" aria-controls="domain-carousel" aria-label="Next domain">Next →</button></div>
-    <div class="domain-cards" id="domain-carousel" tabindex="0" role="group" aria-label="Domains; use left and right arrow keys to browse">
-      <div class="domain-card" role="group" aria-roledescription="slide">
-        <div class="icon" aria-hidden="true">⚕</div>
-        <h3>Healthcare</h3>
-        <p>Clinicians, patients, caregivers and care teams: examine alerts, handoffs and new protocols. Use a case to ask what safe, effective care requires.</p><a href={base + "case-studies/i-pass-handoff-bundle/"}>Explore this resource →</a>
-      </div>
-      <div class="domain-card" role="group" aria-roledescription="slide">
-        <div class="icon" aria-hidden="true">⛨</div>
-        <h3>Defense &amp; National Security</h3>
-        <p>Operators, maintainers, analysts and program teams: map readiness, training and support. Explore which capability decisions belong early in a system’s life.</p><a href={base + "case-studies/navy-surface-warfare-readiness-reform/"}>Explore this resource →</a>
-      </div>
-      <div class="domain-card" role="group" aria-roledescription="slide">
-        <div class="icon" aria-hidden="true">◈</div>
-        <h3>Education at Scale</h3>
-        <p>Students, educators, families and learning designers: try learning activities and examine access, feedback and transfer. Bring the conditions your learners face.</p><a href={base + "case-studies/cognitive-tutor-carnegie-learning/"}>Explore this resource →</a>
-      </div>
-      <div class="domain-card" role="group" aria-roledescription="slide">
-        <div class="icon" aria-hidden="true">✈</div>
-        <h3>Aviation</h3>
-        <p>Pilots, controllers, engineers and maintenance crews: trace how automation, information and training interact. Compare decisions before a system enters service.</p><a href={base + "case-studies/crew-resource-management-and-cast/"}>Explore this resource →</a>
-      </div>
-      <div class="domain-card" role="group" aria-roledescription="slide">
-        <div class="icon" aria-hidden="true">⚡</div>
-        <h3>Energy</h3>
-        <p>Grid, refinery and offshore teams, engineers and communities: explore preparedness, changing conditions and recovery. Ask what people need to notice and do.</p><a href={base + "case-studies/inl-turbine-control-upgrade/"}>Explore this resource →</a>
-      </div>
-      <div class="domain-card" role="group" aria-roledescription="slide">
-        <div class="icon" aria-hidden="true">⚙</div>
-        <h3>Manufacturing &amp; Industrial</h3>
-        <p>Production teams, technicians, supervisors and safety partners: try the Andon lab. Examine how signals, timely help and shared authority support improvement.</p><a href={base + "andon/"}>Explore this resource →</a>
-      </div>
-      <div class="domain-card" role="group" aria-roledescription="slide">
-        <div class="icon" aria-hidden="true">⬡</div>
-        <h3>Government &amp; Public Infrastructure</h3>
-        <p>Residents, public servants, librarians and service teams: use cases and demos to examine access, trust and service delivery. Help define what useful participation looks like.</p><a href={base + "case-studies/uk-post-office-horizon-scandal/"}>Explore this resource →</a>
-      </div>
+      <aside class="book" aria-label="Read the casebook">
+        <div class="plate">
+          <svg class="rays" viewBox="0 0 540 404" aria-hidden="true" fill="none">
+            <g stroke="currentColor" stroke-width=".8"><circle cx="270" cy="202" r="192"/><circle cx="270" cy="202" r="176" stroke-dasharray="2 5"/>
+              {Array.from({length:120},(_,i)=><path d={`M270 10v${i%5===0?11:4}`} transform={`rotate(${i*3} 270 202)`}/>)}
+              <path d="M0 202H540M270 0V404" stroke-dasharray="8 5"/>
+            </g>
+            <path d="M16 135L524 269M16 135H273L524 269H271ZM16 269L524 135" stroke="#b46742" opacity=".58"/>
+            <g fill="#b04a2b"><circle cx="16" cy="135" r="3"/><circle cx="524" cy="269" r="3"/></g>
+          </svg>
+          <a href={textbook} class="jacket">
+            <img src="/capability-matters-cover.png" width="1260" height="1801" alt="Capability Matters, the casebook edited by William Gray-Roncal and James Diamond (PDF)" fetchpriority="high"/>
+          </a>
+        </div>
+        <div class="caption">
+          <a href={textbook}>Read the casebook <span aria-hidden="true">→</span></a>
+          <span>50 cases · 14 chapters · PDF</span>
+          <a class="reference" href={appendix}>Reference appendix (PDF)</a>
+        </div>
+      </aside>
     </div>
   </section>
-
-  <section class="cta-section" id="connect">
-    <div class="cta-equation">Human + System = Impact</div>
-    <h2 >Human capability is a designable, measurable, <em>engineerable</em> property of every complex system.</h2>
-    <p >LENS is a graduate specialization at Johns Hopkins that prepares practitioners to do this work—grounded in learning sciences and human systems integration, built for the domains where it matters most.</p>
-    <div class="cta-buttons">
-      <a href={LENS_PROGRAM_URL} class="cta-btn" target="_blank" rel="noopener">Explore the LENS specialization</a>
-      <a href={LECOMMONS_URL} class="cta-btn secondary" target="_blank" rel="noopener">Explore the wider learning engineering field</a>
+  <HandoffPractice/>
+  <section class="frame browse" aria-labelledby="start">
+    <h2 id="start">What would you like to do?</h2>
+    <div class="routes">
+      {paths.map(({title,url,text},i)=>
+        <a class="path" href={`/learning-map/?type=${url}`}>
+          <svg width="43" height="40" viewBox="0 0 45 40" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            {i===0&&<><path d="M22 34Q14 29 3 31V7Q14 5 22 10Q30 5 41 7V31Q30 29 22 34V10M8 13Q14 13 17 15M8 18Q14 18 17 20M8 23Q14 23 17 25"/><path d="M28 7V21L32 18L36 21V6" stroke="var(--accent)"/></>}
+            {i===1&&<><path d="M16 4H29M18 4V15L6 32Q5 36 10 36H35Q40 36 38 32L26 15V4M14 21H30"/><path d="M12 26Q17 23 22 26T34 26M19 31H20M25 29H26" stroke="var(--accent)"/></>}
+            {i===2&&<><circle cx="19" cy="17" r="13"/><path d="M28 27L38 37L41 34L31 24M10 17H28M19 8V26"/><path d="M13 23L25 11M13 11L25 23" stroke="var(--accent)"/></>}
+            {i===3&&<><path d="M7 5H38V36H7ZM7 14H38M15 2V9M30 2V9M13 20H16M13 26H16M21 20H24"/><path d="M23 28L27 31L34 22" stroke="var(--accent)"/></>}
+          </svg>
+          <h3>{title} <span aria-hidden="true">→</span></h3>
+          <p>{text}</p>
+        </a>)}
     </div>
-    <p class="cta-tertiary">
-      <a href={OVERVIEW_PDF_URL} target="_blank" rel="noopener">Download the one-page LENS overview (PDF)</a>
-    </p>
-  </section>
-
-  <section class="capability-note" aria-labelledby="capability-note-title">
-    <p class="capability-note-eyebrow">From our community working paper</p>
-    <h2 id="capability-note-title">What we mean by capability</h2>
-    <p class="capability-note-definition">The capacity of a person, team, or human-system arrangement to accomplish valued work under stated conditions, with usable opportunities to act.</p>
-    <div class="capability-note-footer">
-      <a href={base + "approach/"}>Explore the Approach <span aria-hidden="true">→</span></a> · <a href={base + "show-your-work/"}>Read the working paper →</a>
-      <p>William Gray-Roncal &amp; James Diamond · Working definition for community discussion</p>
+    <div class="more">
+      <p>How do we design for human flourishing? <a href="/approach/">Explore the LENS approach</a></p>
+      <a href="/case-studies/#casebook">Browse the casebook by chapter →</a>
     </div>
   </section>
 </Base>
-
-
-<script>
-  const carousel = document.getElementById('domain-carousel');
-  const position = document.getElementById('domain-position');
-  if (carousel && position) {
-    const cards = Array.from(carousel.querySelectorAll<HTMLElement>('.domain-card'));
-    const current = () => cards.reduce((best, card, i) => Math.abs(card.offsetLeft - carousel.scrollLeft) < Math.abs(cards[best].offsetLeft - carousel.scrollLeft) ? i : best, 0);
-    const move = (direction: number) => {
-      const index = Math.max(0, Math.min(cards.length - 1, current() + direction));
-      carousel.scrollTo({left: cards[index].offsetLeft, behavior: 'instant'});
-    };
-    document.querySelectorAll<HTMLButtonElement>('[data-domain-direction]').forEach(button => {
-      button.addEventListener('click', () => move(Number(button.dataset.domainDirection)));
-    });
-    carousel.addEventListener('keydown', event => {
-      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-      event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1);
-    });
-    const updatePosition = () => {
-      const index = current();
-      position.textContent = `${index + 1} of ${cards.length} · ${cards[index].querySelector('h3')?.textContent}`;
-      document.querySelectorAll<HTMLButtonElement>('[data-domain-direction]').forEach(button => {
-        button.disabled = Number(button.dataset.domainDirection) < 0 ? index === 0 : index === cards.length - 1;
-      });
-    };
-    carousel.addEventListener('scroll', updatePosition, {passive: true});
-    updatePosition();
-  }
-</script>
-
 <style>
-.explore-collection { padding: 2rem 0; border-top: 1px solid var(--border); }
-.explore-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.explore-grid article { padding: 1.25rem; border: 1px solid var(--border); border-radius: 8px; }
-.explore-grid a { font-weight: 600; }
-@media (max-width: 700px) { .explore-grid { grid-template-columns: 1fr; } }
+.opening{background:radial-gradient(ellipse at 75% 53%,#e5ece3a6,transparent 45%),linear-gradient(109deg,#fcfaf3,#f6f5eb);border-bottom:1px solid var(--border)}
+.spread{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:2%;padding:clamp(2.5rem,4vw,4.5rem) 0}
+.intro{padding:1rem 0}
+.intro h1{font-size:clamp(2.6rem,5.36vw,4.98rem);letter-spacing:-.045em;line-height:1.01;margin:1.65rem 0 1.4rem}
+h1 em{display:block;color:var(--accent-2);font-weight:400}
+.question{max-width:33rem;font-size:clamp(1.12rem,1.45vw,1.28rem);color:var(--ink-soft);line-height:1.55;letter-spacing:-.01em}
+.choices{display:flex;align-items:center;gap:.6rem 1.85rem;flex-wrap:wrap;margin-top:1.9rem}
+.book{text-align:center}
+.plate{display:grid;place-items:center;position:relative;isolation:isolate;aspect-ratio:540/408;max-width:34rem;margin:auto}
+.rays{position:absolute;width:100%;inset:0;color:#91a79d;opacity:.74}
+.jacket{display:block;width:49%;transform:rotate(6.5deg);position:relative;box-shadow:0 2px 2px #061e282b,-4px 15px 19px -7px #0b2d3a54,-9px 26px 36px -15px #27362866;transition:transform .26s ease;border-radius:2px}
+.jacket:hover{transform:translateY(-.35rem) rotate(4deg)}
+.jacket:before{content:"";position:absolute;inset:auto 0 -8px 0;height:10px;transform:skewX(-18deg);transform-origin:top left;background:repeating-linear-gradient(#eee6d6,#eee6d6 1px,#bcb9a8 1.5px,#e6dbc6 2px);border-bottom:3px solid var(--ink);border-radius:2px 1px 3px 6px;z-index:-1;}
+.jacket:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 1px #664c29;background:linear-gradient(90deg,#142e3c55 0%,transparent 2%,#0a293118 3.5%,#ffffff77 5%,transparent 7%,#fff0 80%,#cbb79822)}
+.jacket img{border-radius:2px}
+.caption{margin-top:1.45rem;display:grid;justify-items:center;gap:.05rem;color:var(--muted);font-size:.92rem}
+.caption a:first-child{font:600 1.1rem var(--sans);text-decoration:none}
+.caption a:first-child:hover{text-decoration:underline}
+.caption .reference{margin-top:.32rem;font-size:.89rem}
+.browse{padding:2.9rem 0}
+.routes{display:grid;grid-template-columns:repeat(4,1fr);margin:1.9rem 0 2.6rem}
+.path{padding:0 1.75rem;text-decoration:none;color:var(--ink)}
+.path:first-child{padding-left:0}.path:last-child{padding-right:0}
+.path+.path{border-left:1px solid var(--border)}
+.path svg{color:var(--accent-2)}
+.path h3{font-size:1.72rem;margin:.55rem 0 .45rem}
+.path h3 span{font:1.24rem var(--sans);color:var(--accent)}
+.path:hover h3{text-decoration:underline;text-underline-offset:.18em}
+.path p,.more{color:var(--ink-soft)}
+.more{border-top:1px solid var(--border);padding-top:1.55rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+@media(max-width:68rem){.routes{grid-template-columns:repeat(2,1fr);gap:2rem 0}.path:nth-child(odd){padding-left:0;border:0}}
+@media(max-width:51rem){
+ .spread{display:block;padding:2.3rem 0 1.65rem}.intro{padding:0}
+ .intro h1{font-size:clamp(2.2rem,9.55vw,4rem);margin:1.35rem 0 1rem;line-height:1.02}
+ .kicker{font-size:.71rem}.choices{margin-top:1.2rem;gap:.4rem 1.1rem}
+ .intro .action{padding-inline:1rem;gap:.6rem}
+ .choices .text-link{font-size:.95rem}
+ .book{display:flex;align-items:center;gap:1.5rem;text-align:left;margin-top:2rem;padding-top:1.55rem;border-top:1px solid var(--border)}
+ .plate{width:28%;max-width:8.2rem;flex:none;aspect-ratio:auto;margin:0}.rays{display:none}
+ .jacket{width:100%;transform:rotate(-3deg)}.caption{margin:0;justify-items:start;gap:.5rem}
+ .caption a:first-child{font:1.52rem/1.05 var(--serif)}
+ .browse{padding:1.8rem 0}.routes{display:block;margin:.8rem 0 1.3rem}
+ .path,.path+.path{display:grid;padding:1.1rem 0;grid-template-columns:2.35rem 1fr;gap:.25rem 1rem;border-left:0;border-bottom:1px solid var(--border)}
+ .path svg{width:2.25rem;grid-row:span 2}.path h3{margin:0;font-size:1.42rem}.path p{font-size:.97rem}
+}
 </style>

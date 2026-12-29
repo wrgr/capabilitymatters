@@ -1,4 +1,5 @@
 // @ts-check
+import { addReadingNavigation } from "./scripts/reading-navigation.mjs";
 import { defineConfig } from "astro/config";
 import { buildAgentContent } from "./scripts/build-agent-content.mjs";
 import mdx from "@astrojs/mdx";
@@ -17,6 +18,7 @@ export default defineConfig({
     hooks: {
       // Check the actual output, including standalone HTML and newly added routes.
       "astro:build:done": ({dir}) => {
+        addReadingNavigation(fileURLToPath(dir));
         execFileSync("python3", [fileURLToPath(new URL("./scripts/check-resource-guidance.py", import.meta.url)),
           "--root", fileURLToPath(dir)], {stdio: "inherit"});
         buildAgentContent(fileURLToPath(dir), new URL(site));

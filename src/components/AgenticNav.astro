@@ -12,11 +12,15 @@ const links = [
   { id: "roles", href: "/agentic-le/roles/", label: "Team flower" },
 ];
 ---
+<details class="project"><summary>More in Agentic LE</summary>
 <nav class="agentic-nav" aria-label="Agentic LE">
   <a class="project-home" href="/agentic-le/">Agentic LE</a>
   <div>{links.map(link => <a href={link.href} title={link.title} aria-current={active === link.id ? "page" : undefined}>{link.label}</a>)}</div>
 </nav>
+</details>
 <style>
+  .project{width:min(90%,67rem);margin:1rem auto}
+  .project summary{font-weight:600;color:var(--accent-2)}
   .agentic-nav{max-width:72rem;margin:auto;padding:.65rem var(--page-pad);display:flex;align-items:center;justify-content:space-between;gap:.65rem 1.5rem;flex-wrap:wrap;font-family:var(--sans);font-size:.9rem;border-bottom:1px solid var(--border)}
   .project-home{font-weight:750;color:var(--ink)}
   .agentic-nav div{display:flex;flex-wrap:wrap;gap:.35rem 1rem}

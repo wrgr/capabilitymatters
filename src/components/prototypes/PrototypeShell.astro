@@ -15,7 +15,7 @@ const {
   assumption,
   falsifier,
   instrumentation,
-  status = "Runnable thin-slice prototype"
+  status = "Working prototype"
 } = Astro.props;
 const resourceKey = Astro.url.pathname.split("/").filter(Boolean).at(-1);
 const learningGuide = learningGuides.find(g => g.briefId === idea.id);
@@ -45,7 +45,7 @@ const review = Object.values(reviewFiles).map((file) => (file as Record<string,a
       <aside class="status-card">
         <small>Status</small>
         <strong>{status}</strong>
-        <p>This page is a teaching prototype, not a validated product. Its local interaction is intentionally inspectable so the design assumption stays visible.</p>
+        <p>Use this teaching example to test a design idea. It hasn’t been validated for real decisions.</p>
       </aside>
     </div>
 
@@ -142,7 +142,7 @@ const review = Object.values(reviewFiles).map((file) => (file as Record<string,a
   .prototype-hero{padding-top:2.2rem;padding-bottom:1.7rem;border-bottom:1px solid var(--border)}
   .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 18rem;gap:2rem;align-items:end}
   .back{font-family:var(--sans);font-size:.78rem;color:var(--muted);border:0}
-  .prototype-hero h1{margin-top:.8rem;max-width:18ch}
+  .prototype-hero h1{margin-top:.8rem;max-width:25ch}
   .lede{font-size:1.08rem;line-height:1.65;max-width:52rem;color:var(--muted)}
   .status-card{background:var(--tint);border:1px solid var(--border);border-radius:5px;padding:1rem}
   .status-card small,.research-rail small,.section-kicker,.cycle-head small{

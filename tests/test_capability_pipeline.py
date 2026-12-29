@@ -37,12 +37,15 @@ class PipelinePublicationTests(unittest.TestCase):
 
     def test_approach_in_primary_navigation(self) -> None:
         """Expose the approach in the shared desktop/mobile navigation."""
-        nav = (ROOT.parent.parent / 'src/components/NavBar.astro').read_text()
-        self.assertRegex(nav, r'approach/", label: "Approach"')
         host = (ROOT / 'index.html').read_text()
-        self.assertIn('← Capability Matters', host)
         self.assertIn('Worked cases and simulation — The Capability Pipeline', host)
-        self.assertIn('href="/approach/"', host)
+        # Astro installs the shared menu after the static resource hosts are built.
+        built = (ROOT.parents[1] / 'dist/capability-pipeline/index.html').read_text()
+        self.assertEqual(built.count('class="mast site-nav"'), 1)
+        self.assertRegex(built, r'class="wordmark" href="/"')
+        for mode in ('desktop-nav', 'mobile-nav'):
+            menu = built.split(mode + '"', 1)[1].split('</nav>', 1)[0]
+            self.assertIn('href="/approach/">Approach</a>', menu)
 
     def test_assets_resolve(self) -> None:
         """Resolve static assets and cross-links to Astro resource routes."""

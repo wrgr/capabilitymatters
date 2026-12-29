@@ -22,35 +22,19 @@ const origin=`http://127.0.0.1:${server.address().port}`;
 await mkdir(output,{recursive:true});
 let browser;
 const checks=[];
-/** @param {import('playwright').Page} page @returns {Promise<void>} Verify readable practice cards, invitation, sidebar and complete carousel at desktop and mobile sizes. */
+/** Verify the choice of routes, exercise and casebook at both common widths. */
 async function checkMotivation(page){
   for(const width of [1440,390]){
     await page.setViewportSize({width,height:1000});await page.goto(origin+'/');
-    assert.equal(await page.locator('.community-roles li').count(),7);
-    assert.equal(await page.locator('.domain-card').count(),7);
-    assert.equal(await page.locator('.toolbox-tools li').count(),9,'All areas remain visible as text');
-    const toolText=await page.locator('.toolbox-tools h3,.toolbox-tools p').evaluateAll(elements=>elements.map(e=>({size:parseFloat(getComputedStyle(e).fontSize),clipped:e.scrollWidth>e.clientWidth+1})));
-    assert(toolText.every(text=>text.size>=16&&!text.clipped),'Tool names and explanations stay readable without image zoom');
-    assert.equal(await page.locator('.toolbox-illustration').getAttribute('alt'),'','The illustration does not duplicate the readable list');
-
-    assert.equal(await page.locator('a[href*="start-here"]').count(),0);
-    assert(await page.getByRole('link',{name:'Explore the team flower',exact:false}).isVisible(),'The flower guide is reachable from the competency toolbox');
-    const boxes=await page.evaluate(()=>{
-      const a=document.querySelector('.motivation-main').getBoundingClientRect(),b=document.querySelector('.motivation-stats').getBoundingClientRect();
-      return {mainRight:a.right,mainBottom:a.bottom,sideLeft:b.left,sideTop:b.top,overflow:document.documentElement.scrollWidth>innerWidth};
-    });
-    assert.equal(boxes.overflow,false,'Motivation reflows');
-    assert(width>=900?boxes.sideLeft>boxes.mainRight:boxes.sideTop>=boxes.mainBottom,'Stats follow the responsive layout');
-    const names=await page.locator('.domain-card h3').allTextContents();
-    const next=page.getByRole('button',{name:'Next domain',exact:true});
-    const previous=page.getByRole('button',{name:'Previous domain',exact:true});
-    assert(await previous.isDisabled());
-    for(let i=1;i<names.length;i++){
-      await next.click();await page.getByText(`${i+1} of 7 · ${names[i]}`,{exact:true}).waitFor();
-    }
-    assert(await next.isDisabled());
-    await page.locator('#domain-carousel').press('ArrowLeft');
-    await page.getByText('6 of 7 · '+names[5],{exact:true}).waitFor();
+    assert.equal(await page.locator('.routes a').count(),4);
+    assert.deepEqual(await page.locator('.routes a').evaluateAll(els=>els.map(e=>e.search)),['?type=case','?type=activity','?type=brief','?type=teach']);
+    assert(await page.locator('.caption a[href$=".pdf"]').first().isVisible());
+    await page.locator('.intro .action').press('Enter');
+    assert.equal(new URL(page.url()).hash,'#rehearsal');
+    assert.equal(await page.locator('#rehearsal details').count(),4);
+    await page.locator('.prompt summary').press('Enter');
+    assert(await page.locator('.prompt blockquote').isVisible());
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
     assert.deepEqual(audit.violations.map(v=>v.id),[],`Motivation ${width}px`);
     await page.goto(origin+'/');await page.screenshot({path:output+`/motivation-${width}.png`,fullPage:false});

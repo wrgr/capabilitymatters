@@ -1,0 +1,73 @@
+/* The same masthead also runs inside independent lab hosts. */
+@font-face{font-family:Book;src:url('/reading/EBGaramond.ttf');font-display:swap}
+@font-face{font-family:Book;src:url('/reading/EBGaramond-Italic.ttf');font-style:italic;font-display:swap}
+@font-face{font-family:DM;src:url('/reading/dm-sans-latin.woff2');font-weight:100 900;font-display:swap}
+.mast{--bg:#fbfaf5;--paper:#fffef9;--ink:#102f39;--ink-soft:#29444c;--muted:#52676a;--border:#cbd4cc;--tint:#eaf1ec;--accent:#a23f24;--accent-2:#0c5a57;--sans:DM,Arial,sans-serif;--serif:Book,Georgia,serif;font:1rem/1.55 var(--sans);color:var(--ink);text-align:left;padding:0;margin:0;letter-spacing:normal;overflow-wrap:anywhere}
+.mast,.mast *{box-sizing:border-box}
+.mast :is(nav,details,summary,a){margin:0;padding:0;background:transparent;border:none;box-shadow:none;letter-spacing:normal;text-transform:none;cursor:pointer}
+.mast svg{height:auto;max-width:100%}
+.mast :focus-visible{outline:3px solid #155f6f;outline-offset:3px}
+.mast{border-bottom:1px solid var(--border);position:relative;z-index:50;background:var(--bg)}
+.mast-inner,.wide-links,.tools,.wordmark{display:flex;align-items:center}
+.mast-inner{width:min(74rem,88%);margin-inline:auto;min-height:5.25rem;gap:2rem;position:relative}
+.wordmark{font:400 1.74rem/1 var(--serif);color:var(--ink);letter-spacing:-.04em;text-decoration:none;gap:.62rem}
+.wordmark svg{flex:none;width:2.95rem}
+.wide-links{margin-left:auto;gap:clamp(1.25rem,2.55vw,2.6rem)}
+.mast nav a,.tools summary{font-size:.98rem;font-weight:600;color:var(--ink);text-decoration:none}
+.mast nav a{padding-block:.6rem}
+.mast nav a:is(:hover,[aria-current]){text-decoration:underline .13rem var(--accent);text-underline-offset:.55rem}
+.tools{gap:.8rem}
+.tools summary{list-style:none;display:flex;align-items:center;gap:.45rem;min-height:2.75rem}
+.tools summary::-webkit-details-marker{display:none}
+.mast .accessibility-preferences{background:none;border:none;border-left:1px solid var(--border);padding:0 0 0 1.6rem;color:var(--ink)}
+.mast .accessibility-preferences summary{font:0/0 var(--sans);padding:0;gap:0;width:2.8rem;justify-content:center}
+.mast .accessibility-preferences summary:before{content:'Aa';font:400 1.5rem/1 var(--serif);letter-spacing:-.04em}
+.mast summary:hover,.tools details[open] summary{color:var(--accent)}
+.mast .preference-options,.mobile nav{max-height:70dvh;overflow:auto;position:absolute;right:0;top:calc(100% - .25rem);width:min(20rem,100%);padding:1rem 1.4rem;display:grid;gap:.65rem;background:var(--paper);border:1px solid var(--border);border-radius:.45rem;box-shadow:0 12px 38px #153c461a}
+.mast .preference-options{font:.95rem/1.4 var(--sans)}
+.mast .preference-options:before{content:'Reading preferences';font:1.45rem var(--serif)}
+.mobile{display:none}
+@media(max-width:68rem){
+ .mast .mast-inner{width:90%}.wide-links{display:none}.mobile{display:block}.tools{margin-left:auto}
+ .mast-inner{min-height:4.25rem;gap:.3rem;flex-wrap:wrap}
+ .mast .accessibility-preferences{border:none;padding:0}
+ .wordmark{font-size:1.4rem;gap:.4rem}.wordmark svg{width:2.2rem}.tools{gap:.4rem}
+}
+@media(max-width:30rem){
+ .mast-inner{min-height:3.9rem}.wordmark{font-size:1.25rem}.wordmark svg{width:1.9rem}
+ .tools summary{font-size:.9rem}.mast .accessibility-preferences summary{width:2.4rem}
+}
+@media(max-width:22rem){.tools{gap:.1rem}.mobile summary svg{display:none}}
+@media print{.mast{display:none!important}}
+.mast[hidden]{display:none!important}
+.mast .mobile nav,.mast .preference-options{inset:auto 0 auto auto;top:calc(100% - .25rem)}
+.mast .mobile nav{padding:1rem 1.4rem;border:1px solid var(--border);background:var(--paper);box-shadow:0 12px 38px #153c461a}
+.mast .wide-links{margin-left:auto}
+.mast .mobile{position:static}
+.mast .tools summary{padding:0;border:0}
+.mast .tools{position:static}
+.mast .accessibility-preferences{position:static}
+.mast .wordmark{padding:0}
+.mast nav{font-family:var(--sans)}
+.mast nav a{margin:0;line-height:1.5}
+.mast .mobile summary{font-family:var(--sans)}
+.mast .preference-options button{white-space:normal;overflow-wrap:anywhere}
+@media (max-width:68rem){.mast .wide-links{display:none}}
+@media (min-width:68.001rem){.mast .mobile{display:none}}
+.mast{width:100%;min-width:0}
+body:not(.reader)>.mast .mast-inner{max-width:100%}
+body:not(.reader)>.mast .wide-links{flex-wrap:wrap}
+body:not(.reader)>.mast{container-type:inline-size}
+@container (max-width:60rem){
+ .mast .wide-links{display:none}
+ .mast .mobile{display:block}
+ .mast .tools{margin-left:auto}
+ .mast .mast-inner{min-height:4.25rem;gap:.3rem;flex-wrap:wrap;width:90%}
+ .mast .accessibility-preferences{border:none;padding:0}
+ .mast .wordmark{font-size:1.35rem;gap:.4rem}
+ .mast .wordmark svg{width:2rem}
+}
+@container (max-width:22rem){
+ .mast .tools{gap:.1rem}.mast .mobile summary svg{display:none}
+ .mast .wordmark{font-size:1.13rem}
+}
