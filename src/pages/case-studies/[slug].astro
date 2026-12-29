@@ -1,5 +1,5 @@
 ---
-import { readingFor } from "../../lib/casebook";
+import { readingFor, textbook } from "../../lib/casebook";
 import ResourceAbout from "../../components/ResourceAbout.astro";
 // Case-study detail page. One route per case in the collection; the structured
 // salient fields render in a fixed order so the cases read consistently,
@@ -53,8 +53,8 @@ const teachingRole = CASE_ROLES[d.teachingRole];
     </div>
 
     <p class="reading">
-      <a href={import.meta.env.BASE_URL + "case-studies/#casebook"}>Revised casebook</a> · {reading.page}
-      {reading.after && <> · Read after <em>{reading.after.title}</em> (textbook p. {reading.after.page}).</>}
+      {reading.after && <>First read <a href={textbook + "#page=" + reading.after.page}>{reading.after.title} (p. {reading.after.page})</a>. Then compare with </>}
+      <a href={reading.href}>{reading.after ? d.title : "Read Case " + d.sourceCase} · {reading.page} (PDF)</a>
     </p>
     <p class="impact"><strong>Impact.</strong> {d.impact}</p>
     <p class="teaching-role"><strong>{teachingRole.label}.</strong> {teachingRole.description}</p>
@@ -112,7 +112,7 @@ const teachingRole = CASE_ROLES[d.teachingRole];
         </div>
       </div>
       <LensBar anchor={d.lensAnchor} />
-      {d.leoAnchor && <p class="objectives">LENS educational objectives · {d.leoAnchor} · See the revised teaching guide on p. 277.</p>}
+      {d.leoAnchor && <p class="objectives">LENS educational objectives · {d.leoAnchor} · <a href={textbook + "#page=277"}>Course planning guide (PDF, p. 277)</a></p>}
     </section>
 
     {d.competingReadings.length > 0 && (

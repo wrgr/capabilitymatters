@@ -1,6 +1,6 @@
 ---
 // The web collection is organized by domain. The book is organized by decisions.
-import { chapters, earlierDraft, readingFor } from "../../lib/casebook";
+import { chapters, textbook, appendix, readingFor } from "../../lib/casebook";
 import ResourceAbout from "../../components/ResourceAbout.astro";
 import FoundationCheck from "../../components/FoundationCheck.astro";
 import Base from "../../layouts/Base.astro";
@@ -22,12 +22,10 @@ for (const c of cases) {
 }
 const grouped = [...parts.entries()].sort((a, b) => a[0] - b[0]);
 const base = import.meta.env.BASE_URL;
-const webCases = new Map(cases.map(c => [c.data.sourceCase, base + "case-studies/" + c.id + "/"]));
-const onlineCount = chapters.flatMap(c => c.cases).filter(c => webCases.has(c.id)).length;
 
 ---
 
-<Base title="Case Studies · LENS" active="case-studies" description="Explore the revised Capability Matters casebook, find cases by chapter or field and examine the evidence behind each decision.">
+<Base title="Case Studies · LENS" active="case-studies" description="Read Capability Matters, a casebook in 14 chapters, or compare case studies by domain. Find the evidence behind each decision and follow it to the textbook or reference appendix.">
 
   <header class="hero">
     <div class="container">
@@ -43,7 +41,7 @@ const onlineCount = chapters.flatMap(c => c.cases).filter(c => webCases.has(c.id
         Follow a decision from the first sign of trouble to the evidence that would tell you whether a change helped.
       </p>
       <nav aria-label="Choose a way to read">
-        <a href="#casebook">Preview the casebook</a>
+        <a href="#casebook">Read the casebook</a>
         <a href="#web-cases">Browse {cases.length} web cases</a>
         <a href="#why-lens-uses-a-casebook">Why LENS uses cases</a>
       </nav>
@@ -55,39 +53,45 @@ const onlineCount = chapters.flatMap(c => c.cases).filter(c => webCases.has(c.id
       <img src={base + "capability-matters-cover.png"} width="1260" height="1801"
         alt="Cover of Capability Matters showing a lens forming an inverted image" />
       <div>
-        <div class="cb-eyebrow">Casebook preview · 280 pages · 7 × 10 in</div>
+        <div class="cb-eyebrow">Casebook · Reading draft · 7 × 10 in</div>
         <h2 id="book-title">Capability Matters</h2>
         <p class="subtitle">Learning Engineering for Next-Generation Systems</p>
         <p>Edited by William Gray-Roncal and James Diamond</p>
         <p>The 14 chapters bring together 42 core cases and eight shorter selected cases. Each chapter opens with a question. Each of the seven parts ends with an exercise and a worked response. In the closing studio, you build a case of your own.</p>
-        <p>The textbook includes every assignment. The 60-page companion appendix pairs 101 further cases with textbook readings and offers seven notes on methods. Use it to test your decision in a different setting.</p>
         <div class="cb-actions">
-          <a class="cb-btn" href="#web-cases">Read the web cases</a>
-          <a href="mailto:wgr@jhu.edu?subject=Capability%20Matters%20casebook%20feedback">Send the editors feedback</a>
+          <a class="cb-btn" href={textbook}>Read the textbook (PDF, 280 pages)</a>
+          <a href={appendix}>Reference appendix (PDF, 60 pages)</a>
         </div>
+        <p>The textbook includes every assignment. The companion appendix pairs 101 further cases with textbook readings and offers seven notes on methods. Use it to test your decision in a different setting.</p>
+        <p class="cb-feedback"><a href="mailto:wgr@jhu.edu?subject=Capability%20Matters%20casebook%20feedback">Send the editors feedback</a> · See page 5 for copyright and reuse.</p>
       </div>
     </section>
     <details class="finder">
-      <summary>Browse all 14 chapters and 50 cases</summary>
-      <p>Page numbers refer to the revised 280-page proof. Linked titles open shorter web accounts. Each part has one key case to explore in depth.</p>
+      <summary>Find a chapter or case in the textbook</summary>
+      <p>Links open the PDF. The numbers on the right match the printed pages. Each part has one key case to explore in depth.</p>
       <div class="chapter-list">
         {chapters.map((chapter, i) => (
           <div>
-            <h3>{i + 1}. {chapter.title}<span>{chapter.page}</span></h3>
+            <h3><a href={textbook + "#page=" + chapter.page}>{i + 1}. {chapter.title}<span>{chapter.page}</span></a></h3>
             {chapter.cases.map(c => (
-              <div class="entry">
-                <span>{webCases.has(c.id) ? <a href={webCases.get(c.id)}>{c.title}</a> : c.title} {c.role !== "Core" && <small> · {c.role}&nbsp;case</small>}</span>
+              <a href={readingFor(c.id).href}>
+                <span>{c.title} {c.role !== "Core" && <small> · {c.role}&nbsp;case</small>}</span>
                 <span>{c.page}</span>
-              </div>
+              </a>
             ))}
           </div>
         ))}
       </div>
     </details>
-    <p class="edition-note"><strong>Earlier edition.</strong> The <a href={earlierDraft}>November 2026 draft (PDF, 265 pages)</a> has a different chapter order and pagination. The revised textbook and appendix are still in proof.</p>
+    <nav class="quick" aria-label="Teaching resources in the textbook PDF">
+      <a href={textbook + "#page=12"}>LENS map and worked example</a>
+      <a href={textbook + "#page=15"}>Decision worksheet</a>
+      <a href={textbook + "#page=263"}>Build your own case</a>
+      <a href={textbook + "#page=278"}>Nine successes worth studying</a>
+    </nav>
     <section id="web-cases" aria-labelledby="browse-title">
       <h2 id="browse-title">Browse by domain</h2>
-      <p>The {cases.length} web cases below include {onlineCount} from the textbook and {cases.length - onlineCount} from the appendix. Pick two from the same field. What did people need to do, and what evidence tells you they could do it?</p>
+      <p>The {cases.length} web cases below include 16 from the textbook and three from the appendix. Pick two from the same field. What did people need to do, and what evidence tells you they could do it?</p>
       <nav class="quick" aria-label="Browse case domains">{grouped.map(([num, part]) => <a href={`#domain-${num}`}>{part.name}</a>)}</nav>
       <details><summary>Questions to carry into a case</summary><FoundationCheck context="case" /></details>
     </section>
@@ -257,14 +261,13 @@ const onlineCount = chapters.flatMap(c => c.cases).filter(c => webCases.has(c.id
   .cb-actions, .quick { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.5rem; margin: 1.1rem 0; font: 600 .98rem/1.4 var(--sans); }
   .cb-btn { color: #fff; background: #145c64; padding: .7rem 1rem; border-radius: .25rem; text-decoration: none; }
   .cb-btn:hover { background: #123e49; color: #fff; text-decoration: underline; }
-  .edition-note { font: .95rem/1.6 var(--sans); padding-left: 1rem; border-left: 3px solid var(--accent-2); }
+  .cb-feedback { font: .9rem/1.5 var(--sans); }
   .finder { margin-top: 1rem; padding: 1rem 0; border-block: 1px solid var(--border); }
   .finder summary { font: 600 1.1rem var(--sans); cursor: pointer; }
   .chapter-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
   .chapter-list h3 { font-size: 1.15rem; margin: 0; }
-  .chapter-list a { text-decoration: underline; text-underline-offset: .15em; }
-  .chapter-list :is(h3,.entry) { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid var(--border); }
-  .chapter-list :is(h3,.entry) > span:last-child { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .chapter-list a { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid var(--border); }
+  .chapter-list a > span:last-child { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
   #web-cases { margin-top: 3rem; }
   @media (max-width: 700px) {
     .pair, .casebook-download, .chapter-list { grid-template-columns: minmax(0,1fr); }

@@ -52,7 +52,7 @@ function markdown($, url, paths) {
     if (!/^https?:$/.test(target.protocol)
         || (local && !paths.has(target.pathname.replace(/index\.html$/, ''))
           && !['/agents/graph.jsonld', '/agents/catalog.json', '/llms.txt', '/agents/agent-guide.pdf'].includes(target.pathname)
-          && !/^\/(papers\/show-your-work|capability-matters-casebook-draft|LENS_Overview_Aug2026)\.pdf$/.test(target.pathname))) {
+          && !/^\/(papers\/show-your-work|capability-matters-casebook-draft|capability-matters-appendix|LENS_Overview_Aug2026)\.pdf$/.test(target.pathname))) {
       link.replaceWith(link.contents());
     } else {
       link.attr('href', target.href);

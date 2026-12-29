@@ -1,5 +1,6 @@
 /** Match the public web collection to the printed folios of the 280-page reading draft. */
-export const earlierDraft = import.meta.env.BASE_URL + "capability-matters-casebook-draft.pdf";
+export const textbook = import.meta.env.BASE_URL + "capability-matters-casebook-draft.pdf";
+export const appendix = import.meta.env.BASE_URL + "capability-matters-appendix.pdf";
 
 // Case IDs are stable across editions. They are not page or chapter numbers.
 export const chapters = [
@@ -99,6 +100,7 @@ export function readingFor(id: number) {
   const entry = readings.get(id);
   if (entry) return {
     label: `${entry.role} case ${id} · Chapter ${entry.chapter}`,
+    href: `${textbook}#page=${entry.page}`,
     page: `Textbook p. ${entry.page}`,
     after: undefined,
   };
@@ -107,6 +109,7 @@ export function readingFor(id: number) {
   if (!reference || !after) throw new Error(`Missing casebook location for Case ${id}`);
   return {
     label: `Case ${id} · Reference appendix`,
+    href: `${appendix}#page=${reference.page}`,
     page: `Appendix p. A${reference.page}`,
     after,
   };

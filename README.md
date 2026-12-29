@@ -73,8 +73,8 @@ it now checks both generated menus, menu descriptions, and the uncluttered homep
   Objective); `CLO` names the course tier below it.
 - `public/` — static assets (favicons, the two LENS sheets linked from the
   homepage — `LENS_Overview_Aug2026.pdf` and `LENS_What_You_Will_Do_Aug2026.pdf`
-  — and the `capability-matters-casebook-draft.pdf`, the earlier 265-page public draft).
-  The web finder describes the revised proof. Keep these editions distinct.
+  — and the `capability-matters-casebook-draft.pdf`, the 280-page reading draft, accompanied by
+  `capability-matters-appendix.pdf` and the lens cover)
 - `slick-sheet/` — print sources for those PDFs: one self-contained HTML file
   each, plus the web fonts they share (see "Print sheets" below)
 
