@@ -97,7 +97,8 @@ async function journey(width) {
   await page.goto(origin);
   assert.equal(await page.locator('h1').textContent(),'What can we do now that we couldn’t do before?');
   const purpose=await page.locator('.intro .question').textContent();
-  for(const idea of ['technology','learning','systems thinking','impact','flourish'])assert.ok(purpose.includes(idea),idea);
+  assert.match(purpose,/learning expertise and systems thinking.*build better systems.*impact/i);
+  assert.match(purpose,/partner effectively with rapidly evolving technology.*human flourishing/i);
   assert.match(await page.locator('#rehearsal').textContent(),/AI as a creative partner[\s\S]*Monday’s work on Friday[\s\S]*faster than training/);
   assert.equal(await page.locator('.intro .action').getAttribute('href'),'#rehearsal');
   assert.equal(await page.locator('#rehearsal a').getAttribute('href'),handoff);
