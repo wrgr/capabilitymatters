@@ -1,9 +1,6 @@
 ---
-// Case Studies index. Hero framing is drawn selectively from the casebook's
-// introduction ("learning engineering is a toolbox, not a single tool";
-// "capability is a system parameter") to position LENS as an extension of
-// learning engineering. Cases are grouped by topical part and shown as
-// failure/success pairs, matching the book's per-part structure.
+// The web collection is organized by domain. The book is organized by decisions.
+import { chapters, earlierDraft, readingFor } from "../../lib/casebook";
 import ResourceAbout from "../../components/ResourceAbout.astro";
 import FoundationCheck from "../../components/FoundationCheck.astro";
 import Base from "../../layouts/Base.astro";
@@ -25,45 +22,75 @@ for (const c of cases) {
 }
 const grouped = [...parts.entries()].sort((a, b) => a[0] - b[0]);
 const base = import.meta.env.BASE_URL;
+const webCases = new Map(cases.map(c => [c.data.sourceCase, base + "case-studies/" + c.id + "/"]));
+const onlineCount = chapters.flatMap(c => c.cases).filter(c => webCases.has(c.id)).length;
 
-// The main reading edition contains 51 historical chapters and a closing studio.
-const CASEBOOK_PDF_URL = base + "capability-matters-casebook-draft.pdf";
 ---
 
-<Base title="Case Studies · LENS" active="case-studies">
+<Base title="Case Studies · LENS" active="case-studies" description="Explore the revised Capability Matters casebook, find cases by chapter or field and examine the evidence behind each decision.">
 
   <header class="hero">
     <div class="container">
       <div class="eyebrow">Case Studies</div>
-      <h1>Case Studies: What happened, and what can we learn?</h1>
+      <h1>Case studies and the casebook</h1>
 <ResourceAbout resource="case-library" content={{
-        what: 'A source-linked collection of documented cases, grouped by domain to compare failures, interventions and capability designs. Each case preserves its evidence qualifications and scope limits.',
-        how: ['Choose a domain and read two cases. Compare the system conditions, actions and outcomes before drawing a lesson.', 'Follow the sources and disclosures, then propose a new context where the explanation might fail. The linked casebook provides the wider reading edition.'],
+        what: 'The textbook groups cases by the decision you face. The web collection groups shorter accounts by field. Each points to its sources and the limits of the evidence.',
+        how: ['Choose a domain and read two cases. Compare the system conditions, actions and outcomes before drawing a lesson.', 'Read up to the decision in the textbook. Write down your answer before turning to the discussion. Use the appendix to test your answer in another setting.'],
         connection: 'Contrasting cases support conditional judgment about human and system performance. LENS asks which capability, information, authority or support changed what people could do; a historical association alone does not establish that a proposed intervention will work elsewhere.',
       }} />
       <p class="subhead">
-        Compare what people could do, what the system made possible, and what
-        mattered to the people affected. Some cases document learning engineering.
-        Others show where it could directly address a failure, or help you
-        distinguish a capability problem from a technical or governance problem.
+        The clinic received the referral. Who made sure the patient got there?
+        Follow a decision from the first sign of trouble to the evidence that would tell you whether a change helped.
       </p>
-      <p class="grounding">
-        <strong>{cases.length} selected cases across {grouped.length} domains.</strong>
-        Drawn from <em>Capability Matters: A Casebook</em>. Download the revised
-        reading edition below.
-      </p>
-      <nav aria-label="Browse case domains"><strong>Browse by domain</strong> {grouped.map(([num, part]) => <a href={`#domain-${num}`}>{part.name}</a>)}</nav><p class="grounding"><a href={CASEBOOK_PDF_URL}>Download the casebook (PDF)</a></p>
-      <p class="grounding"><a href="#why-lens-uses-a-casebook">Read the memo: Why LENS uses a casebook</a>.</p>
-      <p class="grounding">To try a teaching simulation, visit <a href={base + "experiments/"}>Experiments</a>.
-        To develop and test an intervention, explore <a href={base + "problems-to-prototypes/"}>Prototypes</a>.</p>
-
+      <nav aria-label="Choose a way to read">
+        <a href="#casebook">Preview the casebook</a>
+        <a href="#web-cases">Browse {cases.length} web cases</a>
+        <a href="#why-lens-uses-a-casebook">Why LENS uses cases</a>
+      </nav>
     </div>
   </header>
 
-  <aside class="container" aria-label="Learning orientation"><p><a href="/learning-map/">Find your path through the site</a>. For a first reading, compare two cases from one domain: what did people need to do, how did the system support or constrain them, and what evidence supports your explanation?</p></aside>
   <div class="container">
-    <details><summary>Questions to carry into a case</summary><FoundationCheck context="case" /></details>
-    <p><strong>How to read the cards:</strong> “What failed” and “What worked” describe the reported outcome in the case, not a judgment of the people involved. Paired cases invite comparison; they do not establish that one factor caused an outcome. Competency tags identify the LENS practices exercised, while topic domains identify the setting. Open a case to examine its sources and limits.</p>
+    <section id="casebook" class="casebook-download" aria-labelledby="book-title">
+      <img src={base + "capability-matters-cover.png"} width="1260" height="1801"
+        alt="Cover of Capability Matters showing a lens forming an inverted image" />
+      <div>
+        <div class="cb-eyebrow">Casebook preview · 280 pages · 7 × 10 in</div>
+        <h2 id="book-title">Capability Matters</h2>
+        <p class="subtitle">Learning Engineering for Next-Generation Systems</p>
+        <p>Edited by William Gray-Roncal and James Diamond</p>
+        <p>The 14 chapters bring together 42 core cases and eight shorter selected cases. Each chapter opens with a question. Each of the seven parts ends with an exercise and a worked response. In the closing studio, you build a case of your own.</p>
+        <p>The textbook includes every assignment. The 60-page companion appendix pairs 101 further cases with textbook readings and offers seven notes on methods. Use it to test your decision in a different setting.</p>
+        <div class="cb-actions">
+          <a class="cb-btn" href="#web-cases">Read the web cases</a>
+          <a href="mailto:wgr@jhu.edu?subject=Capability%20Matters%20casebook%20feedback">Send the editors feedback</a>
+        </div>
+      </div>
+    </section>
+    <details class="finder">
+      <summary>Browse all 14 chapters and 50 cases</summary>
+      <p>Page numbers refer to the revised 280-page proof. Linked titles open shorter web accounts. Each part has one key case to explore in depth.</p>
+      <div class="chapter-list">
+        {chapters.map((chapter, i) => (
+          <div>
+            <h3>{i + 1}. {chapter.title}<span>{chapter.page}</span></h3>
+            {chapter.cases.map(c => (
+              <div class="entry">
+                <span>{webCases.has(c.id) ? <a href={webCases.get(c.id)}>{c.title}</a> : c.title} {c.role !== "Core" && <small> · {c.role}&nbsp;case</small>}</span>
+                <span>{c.page}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </details>
+    <p class="edition-note"><strong>Earlier edition.</strong> The <a href={earlierDraft}>November 2026 draft (PDF, 265 pages)</a> has a different chapter order and pagination. The revised textbook and appendix are still in proof.</p>
+    <section id="web-cases" aria-labelledby="browse-title">
+      <h2 id="browse-title">Browse by domain</h2>
+      <p>The {cases.length} web cases below include {onlineCount} from the textbook and {cases.length - onlineCount} from the appendix. Pick two from the same field. What did people need to do, and what evidence tells you they could do it?</p>
+      <nav class="quick" aria-label="Browse case domains">{grouped.map(([num, part]) => <a href={`#domain-${num}`}>{part.name}</a>)}</nav>
+      <details><summary>Questions to carry into a case</summary><FoundationCheck context="case" /></details>
+    </section>
     {grouped.map(([num, part]) => (
       <section class="part" id={`domain-${num}`}>
         <h2>
@@ -72,12 +99,11 @@ const CASEBOOK_PDF_URL = base + "capability-matters-casebook-draft.pdf";
         </h2>
         <div class="pair">
           {part.entries
-            .sort((a, b) => Number(a.data.outcome === "success") - Number(b.data.outcome === "success") || a.data.order - b.data.order)
             .map((c) => (
-              <article class={`card ${c.data.outcome}`}>
+              <article class="card">
                 <div class="card-head">
                   <CaseIcon slug={c.id} label={c.data.title} size={44} />
-                  <span class="tag">{c.data.outcome === "fail" ? "What failed" : c.data.teachingRole === "capability-design" ? "Capability in practice" : "What worked"}</span>
+                  <span class="tag">{readingFor(c.data.sourceCase).label}</span>
                 </div>
                 <h3>
                   <a class="stretched" href={base + "case-studies/" + c.id + "/"}>{c.data.title}</a>
@@ -91,7 +117,6 @@ const CASEBOOK_PDF_URL = base + "capability-matters-casebook-draft.pdf";
                     title={c.data.title}
                     year={c.data.year}
                     domains={c.data.domains}
-                    outcome={c.data.outcome}
                     impact={c.data.impact}
                     leInsight={c.data.leInsight}
                     lensApproach={c.data.lensApproach}
@@ -122,31 +147,7 @@ const CASEBOOK_PDF_URL = base + "capability-matters-casebook-draft.pdf";
       <p>The <a href={base + "approach/"}>LENS approach</a> moves from Understand through Map, Design, Build, Instrument, Experiment, and Evaluate, then returns to Understand. Use <strong>8. Refine</strong> throughout. Pick a case, define the work, map what people and systems must provide, and specify a result that would make you revise the design.</p>
     </section>
 
-    <aside class="casebook-download">
-      <div class="cb-eyebrow">Draft · feedback welcome</div>
-      <h2>Read the whole casebook</h2>
-      <p>
-        The {cases.length} cases above are a selection. The full reading edition of
-        <em>Capability Matters: A Casebook</em> includes fifty-one historical
-        chapters across seven parts and a closing studio. The November 2026
-        revision distinguishes documented interventions from proposed responses
-        and updates source attributions, contested findings and evidence limits.
-      </p>
-      <div class="cb-actions">
-        <a class="cb-btn" href={CASEBOOK_PDF_URL} target="_blank" rel="noopener">
-          Download the revised draft (PDF)
-        </a>
-        <a
-          class="cb-feedback"
-          href="mailto:wgr@jhu.edu?subject=Capability%20Matters%20casebook%20—%20feedback"
-        >
-          Send feedback →
-        </a>
-      </div>
-      <p class="cb-license">
-        See the draft’s colophon for copyright and reuse information.
-      </p>
-    </aside>
+    <p><a href="#casebook">Return to the casebook</a> · <a href={base + "learning-map/"}>Learning map</a> · <a href={base + "experiments/"}>Experiments</a> · <a href={base + "problems-to-prototypes/"}>Prototypes</a></p>
   </div>
 </Base>
 
@@ -154,19 +155,6 @@ const CASEBOOK_PDF_URL = base + "capability-matters-casebook-draft.pdf";
   .hero { background: var(--tint); border-bottom: 1px solid var(--border); }
   .hero .container { padding-top: 3rem; padding-bottom: 2rem; }
   .subhead { font-size: 1.08rem; line-height: 1.6; color: var(--ink-soft); max-width: 42rem; }
-  .grounding {
-    font-family: var(--sans);
-    font-size: 0.85rem;
-    color: var(--muted);
-    max-width: 42rem;
-    line-height: 1.55;
-    padding: 0.8rem 1rem;
-    border-left: 2px solid var(--accent-2);
-    background: var(--bg);
-    margin-top: 1rem;
-  }
-  .grounding strong { color: var(--accent-2); font-weight: 600; }
-
   .hero nav a { color: #ffffff; text-decoration: underline; }
   .hero nav { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin: 1rem 0; }
   .part { margin: 2.6rem 0; }
@@ -210,8 +198,6 @@ const CASEBOOK_PDF_URL = base + "capability-matters-casebook-draft.pdf";
     box-shadow: 0 6px 20px rgba(26, 29, 26, 0.09);
     transform: translateY(-2px);
   }
-  .card.fail { border-top-color: #a33; }
-  .card.success { border-top-color: #2f7a4f; }
   .tag {
     font-family: var(--sans);
     font-size: 0.66rem;
@@ -219,14 +205,9 @@ const CASEBOOK_PDF_URL = base + "capability-matters-casebook-draft.pdf";
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
-  .card.fail .tag { color: #7a2222; }
-  .card.success .tag { color: #1f5c3a; }
   .card-head { display: flex; align-items: center; gap: 0.7rem; }
   .case-role { color: var(--muted); font-family: var(--sans); font-size: 0.8rem; }
-  /* Icon tile picks up the card's outcome hue so the family still reads
-     fail/success at a glance, without a second coat of color on the glyph. */
-  .card.fail :global(.case-icon) { color: #a33; }
-  .card.success :global(.case-icon) { color: #2f7a4f; }
+  .card :global(.case-icon), .tag { color: var(--accent-2); }
   .card h3 { font-size: 1.25rem; margin: 0; line-height: 1.2; }
   /* Stretched link: the title anchor covers the whole card so the entire
      card is clickable, while the AskAI control (z-indexed above) stays a
@@ -257,67 +238,36 @@ const CASEBOOK_PDF_URL = base + "capability-matters-casebook-draft.pdf";
   .card-foot :global(.ask-ai) { position: relative; z-index: 1; }
   .empty { color: var(--muted); font-style: italic; padding: 3rem 0; }
 
-  /* Casebook download — set apart from the case grid with the tint panel so it
-     reads as a page-level offer, not another case card. */
   .casebook-download {
-    margin: 3.4rem 0 3rem;
-    padding: 1.8rem 2rem 1.6rem;
-    background: var(--tint);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 4px;
-  }
-  .cb-eyebrow {
-    font-family: var(--sans);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .casebook-download h2 {
-    font-size: 1.4rem;
-    border: none;
-    margin: 0.3rem 0 0.6rem;
-  }
-  .casebook-download p {
-    font-size: 0.98rem;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    max-width: 44rem;
-    margin: 0;
-  }
-  .cb-actions {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr);
     align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem 1.4rem;
-    margin: 1.1rem 0 0.9rem;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding: 2.5rem 0 1rem;
   }
-  .cb-btn {
-    font-family: var(--sans);
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--bg);
-    background: var(--accent);
-    padding: 0.6rem 1.1rem;
-    border-radius: 4px;
-    border: none;
-    text-decoration: none;
+  .casebook-download img {
+    width: 100%; height: auto;
+    border: 1px solid var(--border);
+    box-shadow: .18rem .28rem 0 var(--border), .35rem .65rem 1rem #123e491a;
   }
-  .cb-btn:hover { background: var(--accent-2); }
-  .cb-feedback {
-    font-family: var(--sans);
-    font-size: 0.88rem;
-    color: var(--accent);
-  }
-  .cb-license {
-    font-family: var(--sans);
-    font-size: 0.78rem;
-    color: var(--muted);
-  }
-
+  .cb-eyebrow { font: 700 .8rem var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--accent-2); }
+  .casebook-download h2 { font-weight: 400; margin: .35rem 0 0; font-size: clamp(2.1rem,4vw,3.25rem); border: none; padding: 0; }
+  .casebook-download p { max-width: 70ch; margin: .75rem 0; }
+  .casebook-download .subtitle { margin: .1rem 0; font-size: 1.24rem; }
+  .cb-actions, .quick { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.5rem; margin: 1.1rem 0; font: 600 .98rem/1.4 var(--sans); }
+  .cb-btn { color: #fff; background: #145c64; padding: .7rem 1rem; border-radius: .25rem; text-decoration: none; }
+  .cb-btn:hover { background: #123e49; color: #fff; text-decoration: underline; }
+  .edition-note { font: .95rem/1.6 var(--sans); padding-left: 1rem; border-left: 3px solid var(--accent-2); }
+  .finder { margin-top: 1rem; padding: 1rem 0; border-block: 1px solid var(--border); }
+  .finder summary { font: 600 1.1rem var(--sans); cursor: pointer; }
+  .chapter-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
+  .chapter-list h3 { font-size: 1.15rem; margin: 0; }
+  .chapter-list a { text-decoration: underline; text-underline-offset: .15em; }
+  .chapter-list :is(h3,.entry) { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid var(--border); }
+  .chapter-list :is(h3,.entry) > span:last-child { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #web-cases { margin-top: 3rem; }
   @media (max-width: 700px) {
-    .pair { grid-template-columns: 1fr; }
+    .pair, .casebook-download, .chapter-list { grid-template-columns: minmax(0,1fr); }
+    .casebook-download img { width: 10rem; justify-self: center; }
   }
 </style>

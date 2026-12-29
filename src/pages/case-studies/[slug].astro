@@ -1,4 +1,5 @@
 ---
+import { readingFor } from "../../lib/casebook";
 import ResourceAbout from "../../components/ResourceAbout.astro";
 // Case-study detail page. One route per case in the collection; the structured
 // salient fields render in a fixed order so the cases read consistently,
@@ -16,24 +17,24 @@ export async function getStaticPaths() {
   const cases = await getCollection("case-studies", (c) => !c.data.draft);
   return cases.map((entry) => ({
     params: { slug: entry.id },
-    props: { entry, related: cases.find((candidate) => candidate.id !== entry.id && candidate.data.partNumber === entry.data.partNumber && candidate.data.outcome !== entry.data.outcome) ?? cases.find((candidate) => candidate.id !== entry.id && candidate.data.partNumber === entry.data.partNumber) },
+    props: { entry, related: cases.find(c => c.id !== entry.id && c.data.partNumber === entry.data.partNumber) },
   }));
 }
 
 const { entry, related } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
-const outcomeLabel = d.outcome === "fail" ? "What failed" : d.teachingRole === "capability-design" ? "Capability in practice" : "What worked";
+const reading = readingFor(d.sourceCase);
 const teachingRole = CASE_ROLES[d.teachingRole];
 ---
 
 <Base title={`${d.title} · LENS Case Studies`} active="case-studies">
   <article class="case container">
-    <div class={`title-row ${d.outcome}`}>
+    <div class="title-row">
       <CaseIcon slug={entry.id} label={d.title} size={56} />
       <div>
         <div class="eyebrow">
-          Part {d.partNumber} · {d.part} · <span class={`badge ${d.outcome}`}>{outcomeLabel}</span>
+          {d.part} · {reading.label}
         </div>
         <h1>{d.title}</h1>
 <ResourceAbout resource={`case-${entry.id}`} content={{
@@ -51,6 +52,10 @@ const teachingRole = CASE_ROLES[d.teachingRole];
       {d.domains.map((dom) => <span class="dom">{dom}</span>)}
     </div>
 
+    <p class="reading">
+      <a href={import.meta.env.BASE_URL + "case-studies/#casebook"}>Revised casebook</a> · {reading.page}
+      {reading.after && <> · Read after <em>{reading.after.title}</em> (textbook p. {reading.after.page}).</>}
+    </p>
     <p class="impact"><strong>Impact.</strong> {d.impact}</p>
     <p class="teaching-role"><strong>{teachingRole.label}.</strong> {teachingRole.description}</p>
 
@@ -59,7 +64,6 @@ const teachingRole = CASE_ROLES[d.teachingRole];
         title={d.title}
         year={d.year}
         domains={d.domains}
-        outcome={d.outcome}
         impact={d.impact}
         leInsight={d.leInsight}
         lensApproach={d.lensApproach}
@@ -108,11 +112,7 @@ const teachingRole = CASE_ROLES[d.teachingRole];
         </div>
       </div>
       <LensBar anchor={d.lensAnchor} />
-      <dl class="anchors">
-        <div><dt>Problem type</dt><dd>{d.lensAnchor}</dd></div>
-        {d.inducedAnchor && <div><dt>Induced</dt><dd>{d.inducedAnchor}</dd></div>}
-        {d.leoAnchor && <div><dt>LEO</dt><dd>{d.leoAnchor.replaceAll("LEO-", "")}</dd></div>}
-      </dl>
+      {d.leoAnchor && <p class="objectives">LENS educational objectives · {d.leoAnchor} · See the revised teaching guide on p. 277.</p>}
     </section>
 
     {d.competingReadings.length > 0 && (
@@ -144,7 +144,7 @@ const teachingRole = CASE_ROLES[d.teachingRole];
 
     <section><h2>Continue exploring</h2>{related && <p>Compare this case with <a href={`/case-studies/${related.id}/`}>{related.data.title}</a>.</p>}<p><a href="/learning-map/">Find a related activity on the learning map →</a></p></section>
     <footer class="case-foot">
-      <span>Case {d.sourceCase} in <em>Capability Matters: A Casebook</em>.</span>
+      <a href={import.meta.env.BASE_URL + "case-studies/#casebook"}>Find a chapter in <em>Capability Matters</em></a>
       <a href={import.meta.env.BASE_URL + "case-studies/"}>← All case studies</a>
     </footer>
   </article>
@@ -152,18 +152,7 @@ const teachingRole = CASE_ROLES[d.teachingRole];
 
 <style>
   .case { max-width: 44rem; }
-  .badge {
-    font-family: var(--sans);
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 0.12rem 0.5rem;
-    border-radius: 2px;
-    text-transform: uppercase;
-  }
-  .badge.fail { color: #7a2222; background: #f6e7e4; }
-  .badge.success { color: #1f5c3a; background: #e3f0e6; }
-
+  .reading, .objectives { font: .96rem/1.5 var(--sans); }
   .title-row {
     display: flex;
     align-items: flex-start;
@@ -171,8 +160,7 @@ const teachingRole = CASE_ROLES[d.teachingRole];
     margin-bottom: 0.5rem;
   }
   .title-row .eyebrow { margin-bottom: 0.5rem; }
-  .title-row.fail :global(.case-icon) { color: #a33; }
-  .title-row.success :global(.case-icon) { color: #2f7a4f; }
+  .title-row :global(.case-icon) { color: var(--accent-2); }
   h1 { margin-bottom: 0.5rem; }
   .meta {
     display: flex;
@@ -296,30 +284,6 @@ const teachingRole = CASE_ROLES[d.teachingRole];
   }
   .lens-pair h3 { font-size: 0.95rem; margin-bottom: 0.4rem; }
   .lens-pair p { font-size: 0.92rem; line-height: 1.6; color: var(--ink-soft); max-width: none; }
-  .anchors {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.6rem;
-    margin: 1.2rem 0 0;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-  }
-  .anchors div { display: flex; flex-direction: column; gap: 0.15rem; }
-  .anchors dt {
-    font-family: var(--sans);
-    font-size: 0.66rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .anchors dd {
-    margin: 0;
-    font-family: var(--sans);
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-
   .contested-note {
     font-family: var(--sans);
     font-size: 0.85rem;

@@ -11,15 +11,11 @@ body.workshop-shell .section-hero :is(.claim,.question),
 body.workshop-shell[data-section="case-studies"] .hero .subhead { color: #fffdf7; max-width: 65ch; font-size: 1.12rem; }
 body.workshop-shell .section-hero .resource-about,
 body.workshop-shell[data-section="case-studies"] .hero .resource-about { max-width: 58rem; }
-body.workshop-shell[data-section="case-studies"] .hero .grounding { background: transparent; border-left: 2px solid #efbd66; color: #e3eeeb; padding-block: .4rem; font-size: .95rem; }
-body.workshop-shell[data-section="case-studies"] .hero .grounding :is(a,strong) { color: #a9e3da; }
 body.workshop-shell[data-section="case-studies"] main > .container { max-width: 76rem; }
 body.workshop-shell[data-section="case-studies"] .part { margin-top: 3rem; }
 body.workshop-shell[data-section="case-studies"] .part h2 { font-size: 1.9rem; font-weight: 400; }
 body.workshop-shell[data-section="case-studies"] .pnum { border-radius: 50% 50% 50% 4%; padding: .3rem .65rem; }
-body.workshop-shell[data-section="case-studies"] .pair .card { background: #fffdf7; border-radius: 0 18px 0 0; padding: 1.5rem; }
-body.workshop-shell[data-section="case-studies"] .pair .card.fail { background: #fbf0e5; border-top-color: #9a452f; }
-body.workshop-shell[data-section="case-studies"] .pair .card.success { background: #edf3ee; border-top-color: #336b55; }
+body.workshop-shell[data-section="case-studies"] .pair .card { border-top-color: #145c64; background: #fffdf7; border-radius: 0 18px 0 0; padding: 1.5rem; }
 body.workshop-shell[data-section="case-studies"] .pair .card h3 { font-size: 1.5rem; }
 body.workshop-shell[data-section="case-studies"] .pair .card :is(p,.year,.more) { font-size: 1rem; }
 body.workshop-shell[data-section="case-studies"] .pair .tag { font-size: .8rem; }

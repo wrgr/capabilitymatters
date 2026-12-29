@@ -26,7 +26,7 @@ The School of Education talk and Field Notes are no longer menu entries; their
 content has not been deleted. Learning Engineering Commons remains in the footer
 and Start Here. Existing route URLs and prototype filter URLs are preserved.
 
-- **Case Studies:** documented examples with evidence, caveats, and the draft casebook.
+- **Case Studies:** documented examples, the casebook finder and teaching guidance.
 - **Experiments:** learning labs, research/practice projects, and creative demonstrations.
 - **Prototypes:** capability gaps, design briefs, working exercises, and evaluation plans.
 - **Supporting reading:** The Capability Matters community paper is linked separately from runnable experiments.
@@ -55,10 +55,12 @@ it now checks both generated menus, menu descriptions, and the uncluttered homep
   add the links, and delete `test_companion_page_is_unlisted`.
 - `src/content/field-notes/` — MDX collection: short editorial posts in the LENS voice
 - `src/content/case-studies/` — MDX collection: LENS case studies drawn from
-  *Capability Matters: A Casebook* (one failure + one success per topical part). Each
-  file's frontmatter carries the salient fields faithfully from the book (impact, "In
-  brief" summary, five-beat spine, Learning-Engineering-Lens pair, the three anchors,
-  and any COI / evidence-tier disclosure, competing readings, or scope limit).
+  *Capability Matters*. The web collection groups shorter accounts by field.
+  The 14 chapters group 42 core cases and eight selected cases by decision.
+  In `src/lib/casebook.ts`, case IDs connect the web pages to the 280-page
+  book and the 60-page reference appendix. Check folios against both PDFs
+  whenever the edition changes. Preserve institutional overlaps, evidence
+  qualifications, disputed findings and scope limits in the web summaries.
   Each case also has a teaching role and direct links to evidence; the
   MDX body is the site-voice lead. Rendered via the `LensBar` and `Disclosure`
   components in `src/components/`.
@@ -71,12 +73,12 @@ it now checks both generated menus, menu descriptions, and the uncluttered homep
   Objective); `CLO` names the course tier below it.
 - `public/` — static assets (favicons, the two LENS sheets linked from the
   homepage — `LENS_Overview_Aug2026.pdf` and `LENS_What_You_Will_Do_Aug2026.pdf`
-  — and the `capability-matters-casebook-draft.pdf`, the revised reading
-  edition with 51 historical chapters and a closing studio)
+  — and the `capability-matters-casebook-draft.pdf`, the earlier 265-page public draft).
+  The web finder describes the revised proof. Keep these editions distinct.
 - `slick-sheet/` — print sources for those PDFs: one self-contained HTML file
   each, plus the web fonts they share (see "Print sheets" below)
 
-## November 2026 casebook revision
+## Historical notes on the November 2026 casebook revision
 
 The teaching role describes the evidence separately from the reported outcome.
 Cases can document learning engineering, show where it could directly address

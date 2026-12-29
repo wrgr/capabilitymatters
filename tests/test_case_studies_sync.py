@@ -1,6 +1,6 @@
 """Guard the case-study render against drift from the casebook source of record.
 
-File-content assertions (there is no JS test runner in this repo). Two things
+File-content checks on the reading map, disclosures and case summaries. Two things
 regress silently and are expensive to notice: a corrected fact from a casebook
 revision pass reaching the frontmatter but not the site-voice lead beside it,
 and a load-bearing caveat reaching the page but not the AI prompt that carries
@@ -113,7 +113,28 @@ def test_leads_match_the_corrected_mechanisms() -> None:
     assert "for the sponsor" in darpa, "Digital Tutor lead still calls the IDA study independent"
 
 
+def test_current_casebook_map() -> None:
+    """Keep source IDs, chapter order, role counts and appendix pairings in sync."""
+    source = _read("lib/casebook.ts")
+    core = re.findall(r'\{ id: (\d+), title: .*?, page: (\d+), role: "(\w+)"', source)
+    assert len(core) == len({case for case, _, _ in core}) == 50
+    assert len(re.findall(r"cases: \[", source)) == 14
+    assert sum(role == "Key" for _, _, role in core) == 7
+    assert sum(role == "Selected" for _, _, role in core) == 8
+    pages = [int(p) for _, p, _ in core]
+    assert pages == sorted(set(pages)) and pages[0] == 22 and pages[-1] == 258
+    references = re.findall(r"\[(\d+), \{ page: (\d+), after: (\d+)", source)
+    assert references == [("130", "16", "121"), ("163", "42", "161"), ("194", "36", "143")]
+    ids = {i for i, _, _ in core}
+    assert all(parent in ids for _, _, parent in references)
+    web = {re.search(r"^sourceCase: (\d+)", p.read_text(), re.M)[1] for p in CASES.glob("*.mdx")}
+    assert len(web & ids) == 16 and web - ids == {i for i, _, _ in references}
+    assert "outcomeWord" not in _read("components/AskAI.astro")
+    assert "Neither participated in Keystone" in _case("keystone-icu-pronovost-checklist")
+
+
 if __name__ == "__main__":
+    test_current_casebook_map()
     test_objective_tier_is_leo_not_clo()
     test_every_case_carries_the_three_anchors()
     test_competing_readings_and_scope_limit_render()

@@ -2,11 +2,8 @@
 //
 // Two collections:
 //   field-notes  — short editorial practitioner posts (our voice).
-//   case-studies — LENS case studies drawn from the "Capability Matters"
-//                  casebook: one iconic failure + one iconic success per
-//                  topical part, showing LENS as an extension of learning
-//                  engineering and the kind of work the program does.
-//
+//   case-studies — web case studies organized by field, with stable case IDs
+//                  linking to the textbook or reference appendix.
 // The broader learning-engineering corpus (practice, tools, reading list,
 // events, community) lives at lecommons.org and is linked to, not duplicated.
 
@@ -22,18 +19,14 @@ const fieldNoteSchema = z.object({
   draft: z.boolean().default(false),
 });
 
-// Case-study frontmatter mirrors the casebook's per-case salient fields so the
-// site render stays faithful to the book: the structured anchors, the "In
-// brief" abstract, the five-beat spine, and the Learning-Engineering-Lens
-// pair. `lead` is the site's own framing voice (not book-derived); `coi`,
-// `evidenceFlag`, `competingReadings` and `scopeLimit` carry the book's
-// caveats verbatim and must never be dropped or softened.
+// Web cases have their own summary, narrative and five beats. Preserve disclosures,
+// evidence qualifications and scope limits on both the page and in the tutor prompt.
 const caseStudySchema = z.object({
   title: z.string(),
-  // Topical part (I–VII) and its ordinal, for grouping on the index.
+  // Web domain and display order, independent of the book’s seven parts.
   part: z.string(),
   partNumber: z.number().int().min(1).max(7),
-  // Failure vs. success framing; drives the badge and pairing on the index.
+  // Legacy outcome tag for the collection. Avoid assigning a verdict to the reader.
   outcome: z.enum(["fail", "success"]),
   // Casebook `kind`: "failure" | "intervention" | "frontier".
   kind: z.enum(["failure", "intervention", "frontier"]),
